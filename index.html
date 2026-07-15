@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-  <title>Hitung Voucher + Rusak - PasirPogorCell</title>
+  <title>Hitung Voucher + Rusak (Auto-Save)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -48,6 +48,16 @@
       margin-bottom: 1.5rem;
       border-bottom: 1px dashed rgba(34,197,94,0.3);
       padding-bottom: 0.75rem;
+    }
+    .subtitle .badge-save {
+      background: #22c55e20;
+      color: #22c55e;
+      padding: 0.1rem 0.6rem;
+      border-radius: 2rem;
+      font-size: 0.6rem;
+      font-weight: 700;
+      border: 1px solid #22c55e;
+      margin-left: 0.3rem;
     }
     .voucher-grid {
       display: flex;
@@ -235,6 +245,14 @@
     .footer-note .highlight {
       color: #fbbf24;
     }
+    .footer-note .auto-save {
+      display: block;
+      margin-top: 0.3rem;
+      color: #4ade80;
+      font-weight: 600;
+      font-size: 0.55rem;
+      letter-spacing: 0.5px;
+    }
     @media (max-width: 480px) {
       .glass-card { padding: 1rem; border-radius: 1.5rem; }
       .title { font-size: 1.4rem; }
@@ -254,7 +272,10 @@
 
 <div class="glass-card">
   <h1 class="title">🧮 Hitung Voucher</h1>
-  <p class="subtitle">Stok Awal → Stok Akhir • Catat yang <span class="badge-rusak">Rusak</span> sebagai bukti</p>
+  <p class="subtitle">
+    Stok Awal → Stok Akhir • Catat yang <span class="badge-rusak">Rusak</span> sebagai bukti
+    <span class="badge-save">💾 Auto-Save</span>
+  </p>
 
   <div class="voucher-grid" id="voucherInputs"></div>
 
@@ -268,7 +289,7 @@
 
   <div class="table-wrapper">
     <table>
-      <thead><tr><th>Voucher</th><th>Terjual</th><th>Rusak</th><th>Pendapatan</th><th>Laba</th><th>Setor</th></tr></thead>
+      <thead><tr><th>Voucher</th><th>Terjual</th><th>Rusak</th><th>Pendapatan</th><th>Untung</th><th>Setor</th></tr></thead>
       <tbody id="tableBody">
         <tr><td colspan="6" style="text-align:center; color:#6b7280; padding:0.8rem;">Isi stok awal, akhir, dan rusak</td></tr>
       </tbody>
@@ -278,17 +299,21 @@
   <div class="footer-note">
     💡 Keuntungan: 5.000 &amp; 10.000 → <strong>Rp1.000/pcs</strong> &nbsp;|&nbsp; 3.000 → <strong>Rp500/pcs</strong><br>
     <span class="highlight">⚠️ Voucher rusak tidak menghasilkan pendapatan, hanya sebagai catatan stok fisik.</span>
+    <span class="auto-save">✅ Data tersimpan otomatis di browser Anda</span>
   </div>
 </div>
 
 <script>
   (function() {
+    // ===== KONFIGURASI =====
+    const STORAGE_KEY = 'voucher_rusak_data';
     const ITEMS = [
       { nominal: 5000, profit: 1000, name: '5.000' },
       { nominal: 3000, profit: 500,  name: '3.000' },
       { nominal: 10000, profit: 1000, name: '10.000' }
     ];
 
+    // ===== BANGUN INPUT =====
     const container = document.getElementById('voucherInputs');
     container.innerHTML = '';
     ITEMS.forEach((item, idx) => {
@@ -317,6 +342,7 @@
       container.appendChild(row);
     });
 
+    // ===== FUNGSI UTILITY =====
     function getVal(id) {
       const el = document.getElementById(id);
       if (!el) return 0;
@@ -324,6 +350,31 @@
       return isNaN(v) || v < 0 ? 0 : v;
     }
 
+    // ===== SAVE & LOAD =====
+    function saveState() {
+      const state = {};
+      document.querySelectorAll('.input-mini').forEach(inp => {
+        state[inp.id] = inp.value;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const state = JSON.parse(saved);
+          Object.keys(state).forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = state[id];
+          });
+          return true;
+        } catch (e) { /* ignore */ }
+      }
+      return false;
+    }
+
+    // ===== HITUNG & RENDER =====
     function compute() {
       const details = [];
       let totalIncome = 0, totalProfit = 0, totalSetoran = 0;
@@ -351,44 +402,62 @@
         totalSetoran += setoran;
       });
 
+      // Update statistik
       document.getElementById('totalIncome').textContent = 'Rp ' + totalIncome.toLocaleString('id-ID');
       document.getElementById('totalProfit').textContent = 'Rp ' + totalProfit.toLocaleString('id-ID');
       document.getElementById('totalSetoran').textContent = 'Rp ' + totalSetoran.toLocaleString('id-ID');
 
+      // Update tabel
       const tbody = document.getElementById('tableBody');
       const allZero = details.every(d => d.sold === 0 && d.rusak === 0);
       if (allZero) {
         tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#6b7280; padding:0.8rem;">Belum ada data</td></tr>';
-        return;
+      } else {
+        let html = '';
+        details.forEach(d => {
+          html += `<tr>
+            <td>${d.name}</td>
+            <td>${d.sold}</td>
+            <td><span class="badge-rusak">${d.rusak}</span></td>
+            <td>Rp ${d.income.toLocaleString('id-ID')}</td>
+            <td>Rp ${d.profit.toLocaleString('id-ID')}</td>
+            <td>Rp ${d.setoran.toLocaleString('id-ID')}</td>
+          </tr>`;
+        });
+        tbody.innerHTML = html;
       }
-      let html = '';
-      details.forEach(d => {
-        html += `<tr>
-          <td>${d.name}</td>
-          <td>${d.sold}</td>
-          <td><span class="badge-rusak">${d.rusak}</span></td>
-          <td>Rp ${d.income.toLocaleString('id-ID')}</td>
-          <td>Rp ${d.profit.toLocaleString('id-ID')}</td>
-          <td>Rp ${d.setoran.toLocaleString('id-ID')}</td>
-        </tr>`;
-      });
-      tbody.innerHTML = html;
+
+      // ===== SIMPAN OTOMATIS KE LOCALSTORAGE =====
+      saveState();
     }
 
+    // ===== RESET =====
+    function resetAll() {
+      if (confirm('Yakin ingin mereset semua data? Data yang tersimpan akan dihapus.')) {
+        localStorage.removeItem(STORAGE_KEY);
+        document.querySelectorAll('.input-mini').forEach(inp => inp.value = '');
+        compute();
+      }
+    }
+
+    // ===== EVENT LISTENER =====
     const inputs = document.querySelectorAll('.input-mini');
     inputs.forEach(inp => {
       inp.addEventListener('input', compute);
       inp.addEventListener('change', compute);
     });
 
-    document.getElementById('resetBtn').addEventListener('click', function() {
-      inputs.forEach(inp => inp.value = '');
-      compute();
-    });
+    document.getElementById('resetBtn').addEventListener('click', resetAll);
 
+    // ===== LOAD DATA SAVED & HITUNG AWAL =====
+    const hasSaved = loadState();
     compute();
+
+    if (hasSaved) {
+      console.log('✅ Data voucher berhasil dimuat dari localStorage');
+    }
+
   })();
 </script>
-
 </body>
 </html>
