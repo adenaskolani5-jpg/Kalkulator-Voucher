@@ -7,12 +7,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <style>
+        /* ===== GAYA DASAR ===== */
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body { background: #f5f7fa; font-family: 'Inter', system-ui, sans-serif; padding-bottom: 20px; transition: background 0.3s, color 0.3s; }
         .max-w-lg { max-width: 640px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
         #app { padding-bottom: 100px; }
         @media (min-width: 640px) { #app { padding-bottom: 120px; } }
 
+        /* ----- MODE TERANG (default) ----- */
         body { background: #f5f7fa; color: #1a2634; }
         .card-summary, .menu-item, .product-item, .kasbon-item,
         .supplier-item, .titipan-item, .promo-item, .hutang-item,
@@ -49,6 +51,7 @@
             border-bottom: none;
         }
 
+        /* ----- MODE GELAP ----- */
         body.dark { background: #1a1a2e; color: #e2e8f0; }
         body.dark .card-summary,
         body.dark .menu-item,
@@ -99,6 +102,7 @@
         body.dark .kasbon-item .nama { color: #e2e8f0 !important; }
         body.dark .kasbon-item .jumlah { color: #fc8181 !important; }
         body.dark .kasbon-item .tgl { color: #a0aec0 !important; }
+        body.dark .kasbon-item .nomor { color: #a0aec0 !important; }
         body.dark .supplier-item .nama { color: #e2e8f0 !important; }
         body.dark .supplier-item .telp { color: #a0aec0 !important; }
         body.dark .titipan-item .font-medium { color: #e2e8f0 !important; }
@@ -192,7 +196,7 @@
         .kasbon-item, .supplier-item, .titipan-item, .promo-item, .hutang-item { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border-radius:12px; border:1px solid #eef2f6; margin-bottom:8px; flex-wrap:wrap; gap:6px; }
         .kasbon-item .nama, .supplier-item .nama, .hutang-item .nama { font-weight:600; }
         .kasbon-item .jumlah { font-weight:700; color:#b91c1c; }
-        .kasbon-item .tgl, .supplier-item .telp, .hutang-item .tgl { font-size:11px; }
+        .kasbon-item .tgl, .kasbon-item .nomor, .supplier-item .telp, .hutang-item .tgl { font-size:11px; }
         .input-group { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
         .input-group input, .input-group select { flex:1; min-width:120px; padding:10px 14px; border-radius:12px; border:1px solid #dce3ec; font-size:14px; outline:none; }
         .input-group input:focus { border-color:#1e3a5f; }
@@ -604,7 +608,7 @@
     <div id="view-dashboard" class="view-container active">
         <header class="flex items-center justify-between mb-4">
             <div>
-                <h1 class="text-xl font-bold text-[#1a2634] tracking-tight" id="warung-nama-header">PasirPogorCell</h1>
+                <h1 class="text-xl font-bold text-[#1a2634] tracking-tight" id="warung-nama-header">Warung Berkah</h1>
                 <div class="status-badge mt-1">
                     <span class="dot"></span>
                     <span id="jam-buka-display">08:00–21:00</span>
@@ -810,7 +814,7 @@
         <div id="stok-list" class="space-y-1"></div>
     </div>
 
-    <!-- ==================== VIEW KASBON ==================== -->
+    <!-- ==================== VIEW KASBON (diperbarui) ==================== -->
     <div id="view-kasbon" class="view-container">
         <div class="flex items-center gap-3 mb-5">
             <button class="back-btn no-print" data-back="view-dashboard"><i class="fas fa-arrow-left"></i></button>
@@ -819,15 +823,17 @@
         </div>
         <div class="info-box no-print">
             <div class="info-title"><i class="fas fa-book mr-1"></i>Buku Kasbon untuk apa?</div>
-            <div class="info-desc">Catat siapa yang ngutang, berapa jumlahnya, dan kapan ngutangnya. Membantu menagih dan rekap total piutang di dashboard.</div>
-            <div class="info-step"><b>Cara pakai:</b> Isi Nama Pelanggan & Jumlah → Simpan. Kalau sudah lunas, klik ikon tong sampah.</div>
+            <div class="info-desc">Catat siapa yang ngutang, berapa jumlahnya, no HP (opsional), dan tanggal transaksi. Membantu menagih dan rekap total piutang di dashboard.</div>
+            <div class="info-step"><b>Cara pakai:</b> Isi Nama Pelanggan, No HP (opsional), Jumlah, dan Tanggal → Simpan. Kalau sudah lunas, klik ikon tong sampah.</div>
         </div>
         <div id="kasbon-list" class="bg-white rounded-2xl p-3 border border-[#eef2f6] mb-4"></div>
         <div class="form-card no-print">
             <h4 class="font-semibold text-[#1a2634] text-sm mb-2"><i class="fas fa-plus-circle mr-1"></i>Tambah Kasbon</h4>
             <div class="input-group">
                 <input type="text" id="kasbon-nama" placeholder="Nama pelanggan" />
+                <input type="text" id="kasbon-nomor" placeholder="No. HP/WA (opsional)" />
                 <input type="number" id="kasbon-jumlah" placeholder="Jumlah (Rp)" />
+                <input type="date" id="kasbon-tanggal" />
                 <button id="btn-tambah-kasbon"><i class="fas fa-save mr-1"></i> Simpan</button>
             </div>
         </div>
@@ -942,7 +948,7 @@
         <p class="text-[10px] text-[#6b7a8a] text-center mt-2 no-print">*Export Excel dalam format HTML Table (.xls) yang bisa dibuka di Excel/Google Sheets.</p>
         <div class="print-only" id="print-area">
             <div class="print-header">
-                <h1 id="print-nama-toko">PasirPogorCell</h1>
+                <h1 id="print-nama-toko">Warung Berkah</h1>
                 <p id="print-alamat"></p>
                 <p id="print-jam"></p>
                 <div class="tanggal" id="print-tanggal-laporan"></div>
@@ -1118,7 +1124,6 @@
         };
 
         // ===== DATA DEFAULT =====
-        // Semua data dikosongkan, tidak ada contoh data
         const defaultProduk = [];
         const defaultKasbon = [];
         const defaultTransaksi = [];
@@ -1129,7 +1134,7 @@
         const defaultTitipanStok = {};
         const defaultPromo = [];
         const defaultProfil = { alamat: '', qris: '' };
-        const defaultAppSettings = { namaToko: 'PasirPogorCell', jamBuka: '08:00–21:00', darkMode: false };
+        const defaultAppSettings = { namaToko: 'Warung Berkah', jamBuka: '08:00–21:00', darkMode: false };
         const defaultTarget = { harian: 0 };
 
         // ===== FUNGSI BACA/TULIS =====
@@ -1331,7 +1336,7 @@
             document.getElementById('badge-promosi').textContent = promo.length + ' promo';
             document.getElementById('promo-count').textContent = promo.length + ' promo';
 
-            document.getElementById('warung-nama-header').textContent = appSettings.namaToko || 'PasirPogorCell';
+            document.getElementById('warung-nama-header').textContent = appSettings.namaToko || 'Warung Berkah';
             document.getElementById('jam-buka-display').textContent = appSettings.jamBuka || '08:00–21:00';
 
             document.getElementById('tampil-alamat').textContent = profil.alamat || 'Belum diisi';
@@ -1599,7 +1604,7 @@
             });
         }
 
-        // RENDER KASBON
+        // RENDER KASBON (diperbarui)
         function renderKasbon() {
             const container = document.getElementById('kasbon-list');
             if (!container) return;
@@ -1609,10 +1614,12 @@
             }
             let html = '';
             kasbon.forEach(item => {
+                const nomorInfo = item.nomor ? `<div class="nomor">📱 ${item.nomor}</div>` : '';
                 html += `
                     <div class="kasbon-item">
                         <div>
                             <div class="nama">${item.nama}</div>
+                            ${nomorInfo}
                             <div class="tgl">${item.tgl}</div>
                         </div>
                         <div class="list-item-actions">
@@ -2015,7 +2022,15 @@
 
             if (viewId === 'view-kasir') renderKasir();
             if (viewId === 'view-stok') renderStok();
-            if (viewId === 'view-kasbon') renderKasbon();
+            if (viewId === 'view-kasbon') {
+                // set default tanggal hari ini di form kasbon
+                const tanggalInput = document.getElementById('kasbon-tanggal');
+                if (tanggalInput && !tanggalInput.value) {
+                    const today = new Date().toISOString().slice(0, 10);
+                    tanggalInput.value = today;
+                }
+                renderKasbon();
+            }
             if (viewId === 'view-modal') renderTransaksi();
             if (viewId === 'view-supplier') renderSupplier();
             if (viewId === 'view-hutang') renderHutang();
@@ -2049,7 +2064,7 @@
         // ===== PERSIAPAN PRINT =====
         function preparePrintData() {
             const today = new Date().toISOString().slice(0, 10);
-            document.getElementById('print-nama-toko').textContent = appSettings.namaToko || 'PasirPogorCell';
+            document.getElementById('print-nama-toko').textContent = appSettings.namaToko || 'Warung Berkah';
             document.getElementById('print-alamat').textContent = profil.alamat || '';
             document.getElementById('print-jam').textContent = 'Jam Buka: ' + (appSettings.jamBuka || '08:00–21:00');
             document.getElementById('print-tanggal-laporan').textContent = 'Laporan Harian - ' + today;
@@ -2119,7 +2134,7 @@
         function exportToExcel() {
             const today = new Date().toISOString().slice(0, 10);
             const hari = getTransaksiHariIni();
-            const namaToko = appSettings.namaToko || 'PasirPogorCell';
+            const namaToko = appSettings.namaToko || 'Warung Berkah';
             const alamat = profil.alamat || '';
 
             let tableHtml = `
@@ -2468,20 +2483,23 @@
                 showModal('Berhasil', 'Produk "' + nama + '" ditambahkan!', 'OK', 'Tutup');
             });
 
-            // Tambah kasbon
+            // Tambah kasbon (diperbarui)
             document.getElementById('btn-tambah-kasbon')?.addEventListener('click', function() {
                 const nama = document.getElementById('kasbon-nama').value.trim();
+                const nomor = document.getElementById('kasbon-nomor').value.trim();
                 const jumlah = parseInt(document.getElementById('kasbon-jumlah').value);
+                const tgl = document.getElementById('kasbon-tanggal').value || new Date().toISOString().slice(0, 10);
                 if (!nama || !jumlah || jumlah <= 0) {
                     showModal('Perhatian', 'Isi nama dan jumlah dengan benar!', 'OK', 'Tutup');
                     return;
                 }
                 const newId = generateId(kasbon);
-                const tgl = new Date().toLocaleDateString('id-ID');
-                kasbon.push({ id: newId, nama, jumlah, tgl });
+                kasbon.push({ id: newId, nama, nomor, jumlah, tgl });
                 setData(KEYS.kasbon, kasbon);
                 document.getElementById('kasbon-nama').value = '';
+                document.getElementById('kasbon-nomor').value = '';
                 document.getElementById('kasbon-jumlah').value = '';
+                // tanggal tidak direset agar tetap hari ini
                 renderKasbon();
                 updateSummary();
                 showModal('Berhasil', '✅ Kasbon untuk ' + nama + ' sebesar ' + rupiah(jumlah) + ' ditambahkan.', 'OK', 'Tutup');
