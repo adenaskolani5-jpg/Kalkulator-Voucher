@@ -1,166 +1,219 @@
 <!DOCTYPE html>
-<html lang="id" class="transition-colors duration-300">
+<html lang="id">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
     <title>WarungKu - Manajemen Warung Mandiri</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <style>
-        /* ===== GAYA DASAR ===== */
+        /* ===== RESET & VARIABEL ===== */
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        body { background: #f5f7fa; font-family: 'Inter', system-ui, sans-serif; padding-bottom: 20px; transition: background 0.3s, color 0.3s; }
+        body { background: #f5f7fa; font-family: 'Inter', system-ui, -apple-system, sans-serif; padding-bottom: 20px; transition: background 0.3s, color 0.3s; margin:0; }
         .max-w-lg { max-width: 640px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
         #app { padding-bottom: 100px; }
-        @media (min-width: 640px) { #app { padding-bottom: 120px; } }
 
-        /* ----- MODE TERANG (default) ----- */
-        body { background: #f5f7fa; color: #1a2634; }
-        .card-summary, .menu-item, .product-item, .kasbon-item,
-        .supplier-item, .titipan-item, .promo-item, .hutang-item, .pelanggan-item,
-        .form-card, .bg-white, .stok-item,
-        .input-group input, .input-group select,
-        .form-card input, .form-card select {
-            background: white;
-            border-color: #eef2f6;
-            color: #1a2634;
-        }
-        .text-[#1a2634] { color: #1a2634; }
-        .text-[#6b7a8a] { color: #6b7a8a; }
-        .status-badge { background: #e3f5ec; color: #0f6e4a; border-color: #b8e0cd; }
-        .badge { background: #eef2f6; color: #1e3a5f; border-color: #dce3ec; }
-        .badge.orange { background: #fff1e6; color: #c4531a; border-color: #fddbc2; }
-        .badge.green { background: #e3f5ec; color: #0f6e4a; border-color: #b8e0cd; }
-        .badge.red { background: #fde8e8; color: #b91c1c; border-color: #f5cdcd; }
-        .back-btn { color: #1a2634; }
-        .back-btn:active { background: #eef2f6; }
-        .qris-img { filter: none; }
-        .toggle-switch { background: #dce3ec; }
-        .toggle-switch.active { background: #0f6e4a; }
+        /* ===== UTILITY CLASSES ===== */
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-1 { gap: 4px; }
+        .gap-2 { gap: 8px; }
+        .gap-3 { gap: 12px; }
+        .gap-2\.5 { gap: 10px; }
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .text-right { text-align: right; }
+        .w-full { width: 100%; }
+        .w-fit { width: fit-content; }
+        .hidden { display: none; }
+        .block { display: block; }
+        .inline-block { display: inline-block; }
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .sticky { position: sticky; }
+        .bottom-0 { bottom: 0; }
+        .z-10 { z-index: 10; }
+        .overflow-y-auto { overflow-y: auto; }
+        .max-h-80 { max-height: 320px; }
+        .max-h-96 { max-height: 400px; }
+        .p-2 { padding: 8px; }
+        .p-3 { padding: 12px; }
+        .p-4 { padding: 16px; }
+        .p-5 { padding: 20px; }
+        .px-4 { padding-left: 16px; padding-right: 16px; }
+        .py-1 { padding-top: 4px; padding-bottom: 4px; }
+        .py-2 { padding-top: 8px; padding-bottom: 8px; }
+        .py-3 { padding-top: 12px; padding-bottom: 12px; }
+        .py-3\.5 { padding-top: 14px; padding-bottom: 14px; }
+        .pt-4 { padding-top: 16px; }
+        .pb-6 { padding-bottom: 24px; }
+        .pb-4 { padding-bottom: 16px; }
+        .mb-1 { margin-bottom: 4px; }
+        .mb-2 { margin-bottom: 8px; }
+        .mb-3 { margin-bottom: 12px; }
+        .mb-4 { margin-bottom: 16px; }
+        .mb-5 { margin-bottom: 20px; }
+        .mb-6 { margin-bottom: 24px; }
+        .mt-1 { margin-top: 4px; }
+        .mt-2 { margin-top: 8px; }
+        .mt-3 { margin-top: 12px; }
+        .mt-4 { margin-top: 16px; }
+        .mt-8 { margin-top: 32px; }
+        .mr-1 { margin-right: 4px; }
+        .mr-2 { margin-right: 8px; }
+        .ml-auto { margin-left: auto; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .space-y-1 > * + * { margin-top: 4px; }
+        .space-y-2 > * + * { margin-top: 8px; }
+        .space-y-3 > * + * { margin-top: 12px; }
+        .grid { display: grid; }
+        .grid-cols-2 { grid-template-columns: 1fr 1fr; }
+        .grid-cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+        .grid-cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+        .gap-2 { gap: 8px; }
+        .gap-2\.5 { gap: 10px; }
+        .gap-3 { gap: 12px; }
+        .col-span-2 { grid-column: span 2; }
+        .rounded-xl { border-radius: 12px; }
+        .rounded-2xl { border-radius: 16px; }
+        .rounded-full { border-radius: 9999px; }
+        .border { border: 1px solid #eef2f6; }
+        .border-0 { border: 0; }
+        .border-yellow-400 { border-color: #fbbf24; }
+        .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+        .shadow { box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .bg-white { background: white; }
+        .bg-green-50 { background: #f0fdf4; }
+        .bg-red-50 { background: #fef2f2; }
+        .bg-gray-100 { background: #f3f4f6; }
+        .bg-gray-200 { background: #e5e7eb; }
+        .bg-orange-100 { background: #fff1e6; }
+        .text-white { color: white; }
+        .text-gray-500 { color: #6b7a8a; }
+        .text-gray-600 { color: #4b5a6a; }
+        .text-gray-700 { color: #374151; }
+        .text-gray-800 { color: #1f2937; }
+        .text-green-600 { color: #0f6e4a; }
+        .text-red-600 { color: #b91c1c; }
+        .text-yellow-500 { color: #f59e0b; }
+        .text-yellow-400 { color: #fbbf24; }
+        .text-orange-500 { color: #c4531a; }
+        .font-bold { font-weight: 700; }
+        .font-semibold { font-weight: 600; }
+        .font-medium { font-weight: 500; }
+        .text-xs { font-size: 0.75rem; }
+        .text-sm { font-size: 0.875rem; }
+        .text-base { font-size: 1rem; }
+        .text-lg { font-size: 1.125rem; }
+        .text-xl { font-size: 1.25rem; }
+        .text-2xl { font-size: 1.5rem; }
+        .text-4xl { font-size: 2.25rem; }
+        .tracking-tight { letter-spacing: -0.025em; }
+        .opacity-60 { opacity: 0.6; }
+        .transition { transition: 0.3s; }
+        .cursor-pointer { cursor: pointer; }
+        .list-none { list-style: none; }
+        .list-disc { list-style: disc; }
+        .pl-5 { padding-left: 1.25rem; }
+        .w-5 { width: 1.25rem; }
+        .w-7 { width: 1.75rem; }
+        .h-7 { height: 1.75rem; }
+        .w-8 { width: 2rem; }
+        .h-8 { height: 2rem; }
+        .w-12 { width: 3rem; }
+        .h-12 { height: 3rem; }
+        .min-w-[80px] { min-width: 80px; }
+        .min-w-[120px] { min-width: 120px; }
+        .flex-1 { flex: 1; }
+        .flex-shrink-0 { flex-shrink: 0; }
+        .whitespace-nowrap { white-space: nowrap; }
+        .leading-relaxed { line-height: 1.625; }
+        .overflow-hidden { overflow: hidden; }
+        .text-ellipsis { text-overflow: ellipsis; }
+        .border-gray-200 { border-color: #e5e7eb; }
+        .border-green-200 { border-color: #bbf7d0; }
+        .border-red-200 { border-color: #fecaca; }
+        .border-orange-200 { border-color: #fddbc2; }
+        .bg-green-600 { background: #0f6e4a; }
+        .bg-blue-600 { background: #1e3a5f; }
+        .bg-orange-500 { background: #f59e0b; }
+        .bg-red-600 { background: #b91c1c; }
+        .hover\:bg-gray-100:hover { background: #f3f4f6; }
+        .hover\:bg-gray-200:hover { background: #e5e7eb; }
+        .active\:scale-95:active { transform: scale(0.95); }
+        .shadow-md { box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
 
-        /* Sticky footer untuk kasir, kasbon, pelanggan */
-        .sticky-footer {
-            position: sticky;
-            bottom: 0;
-            background: white;
-            padding: 16px 12px;
-            border-radius: 16px 16px 0 0;
-            box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
-            z-index: 10;
-            margin: 0 -4px;
-            border: 1px solid #eef2f6;
-            border-bottom: none;
-        }
-
-        /* ----- MODE GELAP ----- */
+        /* ===== DARK MODE ===== */
         body.dark { background: #1a1a2e; color: #e2e8f0; }
-        body.dark .card-summary,
-        body.dark .menu-item,
-        body.dark .product-item,
-        body.dark .kasbon-item,
-        body.dark .supplier-item,
-        body.dark .titipan-item,
-        body.dark .promo-item,
-        body.dark .hutang-item,
-        body.dark .pelanggan-item,
-        body.dark .form-card,
-        body.dark .bg-white,
-        body.dark .stok-item,
-        body.dark .input-group input,
-        body.dark .input-group select,
-        body.dark .form-card input,
-        body.dark .form-card select {
-            background: #2d2d44 !important;
-            border-color: #3d3d5c !important;
-            color: #e2e8f0 !important;
-        }
-        body.dark .text-[#1a2634] { color: #e2e8f0 !important; }
-        body.dark .text-[#6b7a8a] { color: #a0aec0 !important; }
-        body.dark .status-badge { background: #2d2d44; border-color: #3d3d5c; color: #68d391; }
-        body.dark .badge { background: #3d3d5c; color: #e2e8f0; border-color: #4d4d6c; }
-        body.dark .badge.orange { background: #5c3a1a; color: #f6ad55; border-color: #7a4a2a; }
-        body.dark .badge.green { background: #1a3a2a; color: #68d391; border-color: #2a5a3a; }
-        body.dark .badge.red { background: #3a1a1a; color: #fc8181; border-color: #5a2a2a; }
-        body.dark .back-btn { color: #e2e8f0; }
-        body.dark .back-btn:active { background: #3d3d5c; }
-        body.dark .qris-img { filter: invert(0.9); }
-        body.dark .toggle-switch { background: #3d3d5c; }
-        body.dark .toggle-switch.active { background: #68d391; }
-        body.dark .menu-item .info .title { color: #e2e8f0 !important; }
-        body.dark .menu-item .info .desc { color: #a0aec0 !important; }
-        body.dark .product-item .qty-btn { background: #3d3d5c; color: #e2e8f0; }
-        body.dark .product-item .qty-btn:active { background: #4d4d6c; }
-        body.dark .list-item-actions button { background: #3d3d5c; color: #e2e8f0; }
-        body.dark .list-item-actions button:active { background: #4d4d6c; }
-        body.dark .list-item-actions .del { background: #5a2a2a; color: #fc8181; }
-        body.dark .list-item-actions .edit { background: #1a3a2a; color: #68d391; }
-        body.dark .form-card button { background: #0f6e4a; color: white; }
-        body.dark .form-card button:active { background: #0a5237; }
-        body.dark .input-group button { background: #1e3a5f; color: white; }
-        body.dark .input-group button:active { background: #143048; }
-        body.dark .product-item { background: #2d2d44; border-color: #3d3d5c; }
-        body.dark .product-item .text-[#6b7a8a] { color: #a0aec0 !important; }
-        body.dark .product-item .font-medium { color: #e2e8f0 !important; }
-        body.dark .kasbon-item .nama, body.dark .pelanggan-item .nama { color: #e2e8f0 !important; }
-        body.dark .kasbon-item .jumlah { color: #fc8181 !important; }
-        body.dark .kasbon-item .tgl { color: #a0aec0 !important; }
-        body.dark .kasbon-item .nomor, body.dark .pelanggan-item .nomor { color: #a0aec0 !important; }
-        body.dark .supplier-item .nama { color: #e2e8f0 !important; }
-        body.dark .supplier-item .telp { color: #a0aec0 !important; }
-        body.dark .titipan-item .font-medium { color: #e2e8f0 !important; }
-        body.dark .titipan-item .text-xs { color: #a0aec0 !important; }
-        body.dark .promo-item .font-bold { color: #e2e8f0 !important; }
-        body.dark .promo-item .text-xs { color: #a0aec0 !important; }
-        body.dark .stok-item .font-medium { color: #e2e8f0 !important; }
-        body.dark .stok-item .text-[#6b7a8a] { color: #a0aec0 !important; }
-        body.dark .stok-item .text-[#b91c1c] { color: #fc8181 !important; }
-        body.dark .stok-item .text-[#0f6e4a] { color: #68d391 !important; }
-        body.dark #laporan-detail .text-[#6b7a8a] { color: #a0aec0 !important; }
-        body.dark #laporan-detail .font-bold { color: #e2e8f0 !important; }
-        body.dark #laporan-detail .text-[#0f6e4a] { color: #68d391 !important; }
-        body.dark .card-summary .label { color: #a0aec0 !important; }
-        body.dark .card-summary .value { color: #e2e8f0 !important; }
-        body.dark .status-badge .dot { background: #68d391; }
-        body.dark .menu-item .badge { color: #e2e8f0; }
-        body.dark .menu-item .badge.orange { color: #f6ad55; }
-        body.dark .menu-item .badge.green { color: #68d391; }
-        body.dark .menu-item .badge.red { color: #fc8181; }
-        body.dark #cart-total { color: #68d391 !important; }
-        body.dark #btn-checkout { background: #0f6e4a; color: white; }
-        body.dark #btn-checkout:active { background: #0a5237; }
-        body.dark .form-card input::placeholder,
-        body.dark .input-group input::placeholder,
-        body.dark .form-card select { color: #a0aec0; }
-        body.dark .toggle-switch .slider { background: #e2e8f0; }
-        body.dark .toggle-switch.active .slider { background: white; }
+        body.dark .bg-white { background: #2d2d44 !important; }
+        body.dark .bg-gray-100 { background: #3d3d5c !important; }
+        body.dark .bg-gray-200 { background: #4d4d6c !important; }
+        body.dark .bg-orange-100 { background: #3d2a1a !important; }
+        body.dark .bg-green-50 { background: #1a3a2a !important; }
+        body.dark .bg-red-50 { background: #3a1a1a !important; }
+        body.dark .border { border-color: #3d3d5c !important; }
+        body.dark .border-gray-200 { border-color: #3d3d5c !important; }
+        body.dark .text-gray-500 { color: #a0aec0 !important; }
+        body.dark .text-gray-600 { color: #a0aec0 !important; }
+        body.dark .text-gray-700 { color: #e2e8f0 !important; }
+        body.dark .text-gray-800 { color: #e2e8f0 !important; }
+        body.dark .text-green-600 { color: #68d391 !important; }
+        body.dark .text-red-600 { color: #fc8181 !important; }
+        body.dark .text-orange-500 { color: #f6ad55 !important; }
+        body.dark .text-yellow-500 { color: #f6ad55 !important; }
+        body.dark .text-yellow-400 { color: #fbbf24 !important; }
+        body.dark .border-green-200 { border-color: #2a5a3a !important; }
+        body.dark .border-red-200 { border-color: #5a2a2a !important; }
+        body.dark .border-orange-200 { border-color: #7a4a2a !important; }
+        body.dark .border-yellow-400 { border-color: #fbbf24 !important; }
+        body.dark .shadow-sm { box-shadow: none; }
+        body.dark .shadow { box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+        body.dark .shadow-md { box-shadow: 0 4px 6px rgba(0,0,0,0.4); }
+        body.dark .hover\:bg-gray-100:hover { background: #3d3d5c !important; }
+        body.dark .hover\:bg-gray-200:hover { background: #4d4d6c !important; }
 
-        body.dark .sticky-footer {
-            background: #2d2d44 !important;
-            border-color: #3d3d5c !important;
-        }
+        /* ===== KOMPONEN ===== */
+        .card-summary { background: white; border-radius: 16px; padding: 12px 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid #eef2f6; flex:1; }
+        .card-summary .label { font-size: 11px; font-weight: 600; text-transform: uppercase; color: #6b7a8a; }
+        .card-summary .value { font-size: 18px; font-weight: 700; margin-top: 2px; }
+        body.dark .card-summary { background: #2d2d44; border-color: #3d3d5c; }
+        body.dark .card-summary .label { color: #a0aec0; }
+        body.dark .card-summary .value { color: #e2e8f0; }
 
-        body.dark .view-container h2,
-        body.dark .view-container h3,
-        body.dark .view-container h4,
-        body.dark .view-container .font-medium,
-        body.dark .view-container .font-semibold,
-        body.dark .view-container .font-bold,
-        body.dark .view-container .nama,
-        body.dark .view-container #tampil-alamat,
-        body.dark .view-container .text-\[\#1a2634\] {
-            color: #e2e8f0 !important;
-        }
-        body.dark .view-container .text-\[\#6b7a8a\"],
-        body.dark .view-container .tgl,
-        body.dark .view-container .telp,
-        body.dark .view-container .text-xs {
-            color: #a0aec0 !important;
-        }
-        body.dark .view-container .text-\[\#0f6e4a\] { color: #68d391 !important; }
-        body.dark .view-container .text-\[\#b91c1c\] { color: #fc8181 !important; }
-        body.dark .view-container input,
-        body.dark .view-container select { color: #e2e8f0 !important; }
-        body.dark .view-container input::placeholder { color: #a0aec0 !important; }
+        .menu-item { background: white; border-radius: 14px; padding: 14px 16px; border: 1px solid #eef2f6; box-shadow: 0 1px 4px rgba(0,0,0,0.02); display: flex; align-items: center; gap: 14px; min-height: 74px; cursor: pointer; transition: 0.15s; }
+        .menu-item:active { transform: scale(0.98); background: #f8faff; }
+        .menu-item .icon-wrapper { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 20px; color: white; background: #1e3a5f; }
+        .menu-item .info { flex:1; min-width:0; }
+        .menu-item .info .title { font-weight: 600; font-size: 15px; }
+        .menu-item .info .desc { font-size: 12px; color: #6b7a8a; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .menu-item .badge { background: #eef2f6; color: #1e3a5f; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 30px; white-space: nowrap; flex-shrink:0; border:1px solid #dce3ec; }
+        .menu-item .badge.orange { background: #fff1e6; color: #c4531a; border-color: #fddbc2; }
+        .menu-item .badge.green { background: #e3f5ec; color: #0f6e4a; border-color: #b8e0cd; }
+        .menu-item .badge.red { background: #fde8e8; color: #b91c1c; border-color: #f5cdcd; }
+        body.dark .menu-item { background: #2d2d44; border-color: #3d3d5c; }
+        body.dark .menu-item:active { background: #3d3d5c; }
+        body.dark .menu-item .info .title { color: #e2e8f0; }
+        body.dark .menu-item .info .desc { color: #a0aec0; }
+        body.dark .menu-item .badge { background: #3d3d5c; color: #e2e8f0; border-color: #4d4d6c; }
+        body.dark .menu-item .badge.orange { background: #5c3a1a; color: #f6ad55; border-color: #7a4a2a; }
+        body.dark .menu-item .badge.green { background: #1a3a2a; color: #68d391; border-color: #2a5a3a; }
+        body.dark .menu-item .badge.red { background: #3a1a1a; color: #fc8181; border-color: #5a2a2a; }
+
+        .status-badge { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:4px 14px 4px 10px; border-radius:30px; border:1px solid #b8e0cd; background: #e3f5ec; color: #0f6e4a; }
+        .status-badge .dot { width:8px; height:8px; border-radius:50%; background:#0f6e4a; display:inline-block; animation:pulse-dot 1.8s infinite; }
+        @keyframes pulse-dot { 0%,100%{ opacity:1; } 50%{ opacity:0.3; } }
+
+        .view-container { display: none; animation: fadeSlideUp 0.3s ease forwards; }
+        .view-container.active { display: block; }
+        @keyframes fadeSlideUp { 0% { opacity:0; transform:translateY(16px); } 100% { opacity:1; transform:translateY(0); } }
+
+        .sticky-footer { position: sticky; bottom: 0; background: white; padding: 16px 12px; border-radius: 16px 16px 0 0; box-shadow: 0 -4px 12px rgba(0,0,0,0.08); z-index: 10; margin: 0 -4px; border: 1px solid #eef2f6; border-bottom: none; }
+        body.dark .sticky-footer { background: #2d2d44; border-color: #3d3d5c; }
+
+        .back-btn { background:transparent; border:none; font-size:20px; cursor:pointer; padding:4px 8px; border-radius:10px; color:#1a2634; }
+        .back-btn:active { background:#eef2f6; }
+        body.dark .back-btn { color:#e2e8f0; }
+        body.dark .back-btn:active { background:#3d3d5c; }
 
         .info-box { background: #f0f7ff; border: 1px solid #dbeafe; border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; }
         .info-box .info-title { font-weight: 700; font-size: 13px; color: #1e3a5f; margin-bottom: 4px; }
@@ -171,71 +224,72 @@
         body.dark .info-box .info-desc { color: #a0aec0 !important; }
         body.dark .info-box .info-step { background: #2d2d44 !important; border-color: #3d3d5c !important; color: #a0aec0 !important; }
 
-        .btn-tap { min-height: 48px; transition: all 0.15s ease; }
-        .btn-tap:active { transform: scale(0.95); opacity: 0.8; }
-        .card-summary { border-radius: 16px; padding: 12px 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid #eef2f6; flex:1; }
-        .card-summary .label { font-size: 11px; font-weight: 600; text-transform: uppercase; }
-        .card-summary .value { font-size: 18px; font-weight: 700; margin-top: 2px; }
-        .menu-item { border-radius: 14px; padding: 14px 16px; border: 1px solid #eef2f6; box-shadow: 0 1px 4px rgba(0,0,0,0.02); display: flex; align-items: center; gap: 14px; min-height: 74px; cursor: pointer; transition: all 0.15s; }
-        .menu-item:active { transform: scale(0.98); background: #f8faff; }
-        .menu-item .icon-wrapper { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 20px; color: white; background: #1e3a5f; }
-        .menu-item .info { flex:1; min-width:0; }
-        .menu-item .info .title { font-weight: 600; font-size: 15px; }
-        .menu-item .info .desc { font-size: 12px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .menu-item .badge { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 30px; white-space: nowrap; flex-shrink:0; border:1px solid #dce3ec; }
-        .view-container { display: none; animation: fadeSlideUp 0.3s ease forwards; }
-        .view-container.active { display: block; }
-        @keyframes fadeSlideUp { 0% { opacity:0; transform:translateY(16px); } 100% { opacity:1; transform:translateY(0); } }
-        .status-badge { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:4px 14px 4px 10px; border-radius:30px; border:1px solid #b8e0cd; }
-        .status-badge .dot { width:8px; height:8px; border-radius:50%; background:#0f6e4a; display:inline-block; animation:pulse-dot 1.8s infinite; }
-        @keyframes pulse-dot { 0%,100%{ opacity:1; } 50%{ opacity:0.3; } }
-        .back-btn { background:transparent; border:none; font-size:20px; cursor:pointer; padding:4px 8px; border-radius:10px; }
-        .back-btn:active { background:#eef2f6; }
-        .product-item { display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:12px; border:1px solid #eef2f6; margin-bottom:8px; }
-        .product-item .qty-btn { width:32px; height:32px; border-radius:30px; border:none; background:#eef2f6; font-weight:700; font-size:16px; cursor:pointer; }
-        .product-item .qty-btn:active { background:#dce3ec; }
-        .product-item .qty-num { font-weight:700; font-size:16px; min-width:28px; text-align:center; }
-        .kasbon-item, .supplier-item, .titipan-item, .promo-item, .hutang-item, .pelanggan-item { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border-radius:12px; border:1px solid #eef2f6; margin-bottom:8px; flex-wrap:wrap; gap:6px; }
-        .kasbon-item .nama, .supplier-item .nama, .hutang-item .nama, .pelanggan-item .nama { font-weight:600; }
-        .kasbon-item .jumlah { font-weight:700; color:#b91c1c; }
-        .kasbon-item .tgl, .kasbon-item .nomor, .pelanggan-item .nomor, .supplier-item .telp, .hutang-item .tgl { font-size:11px; }
         .input-group { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
-        .input-group input, .input-group select { flex:1; min-width:120px; padding:10px 14px; border-radius:12px; border:1px solid #dce3ec; font-size:14px; outline:none; }
+        .input-group input, .input-group select { flex:1; min-width:120px; padding:10px 14px; border-radius:12px; border:1px solid #dce3ec; font-size:14px; outline:none; background:white; }
         .input-group input:focus { border-color:#1e3a5f; }
         .input-group button { background:#1e3a5f; color:white; border:none; padding:10px 20px; border-radius:12px; font-weight:600; font-size:14px; cursor:pointer; }
         .input-group button:active { background:#143048; }
-        .form-card { padding:16px; border-radius:14px; border:1px solid #eef2f6; margin-bottom:16px; }
+        body.dark .input-group input, body.dark .input-group select { background:#2d2d44; border-color:#3d3d5c; color:#e2e8f0; }
+        body.dark .input-group input::placeholder { color:#6b7a8a; }
+        body.dark .input-group button { background:#1e3a5f; }
+
+        .form-card { padding:16px; border-radius:14px; border:1px solid #eef2f6; background:white; margin-bottom:16px; }
         .form-card .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-        .form-card input, .form-card select { width:100%; padding:10px 14px; border-radius:10px; border:1px solid #dce3ec; font-size:14px; margin-bottom:8px; }
+        .form-card input, .form-card select { width:100%; padding:10px 14px; border-radius:10px; border:1px solid #dce3ec; font-size:14px; margin-bottom:8px; background:white; }
         .form-card button { background:#0f6e4a; color:white; border:none; padding:10px; border-radius:10px; font-weight:600; width:100%; cursor:pointer; }
         .form-card button:active { background:#0a5237; }
+        body.dark .form-card { background:#2d2d44; border-color:#3d3d5c; }
+        body.dark .form-card input, body.dark .form-card select { background:#2d2d44; border-color:#3d3d5c; color:#e2e8f0; }
+        body.dark .form-card input::placeholder { color:#6b7a8a; }
+
         .list-item-actions { display:flex; gap:6px; align-items:center; }
         .list-item-actions button { background:#eef2f6; border:none; border-radius:30px; width:30px; height:30px; font-size:13px; cursor:pointer; }
         .list-item-actions button:active { background:#dce3ec; }
         .list-item-actions .del { background:#fde8e8; color:#b91c1c; }
         .list-item-actions .edit { background:#e3f5ec; color:#0f6e4a; }
-        .text-orange { color:#c4531a; }
-        .bg-orange-light { background:#fff1e6; }
-        .bg-green-dark { background:#0f6e4a; }
-        .text-green-dark { color:#0f6e4a; }
-        .border-green-light { border-color:#b8e0cd; }
-        .saldo-box { font-size:24px; font-weight:700; color:#0f6e4a; }
-        .expired-badge { background:#fde8e8; color:#b91c1c; border-radius:30px; padding:2px 10px; font-size:11px; }
-        .qris-img { max-width:180px; width:100%; height:auto; border-radius:12px; margin:0 auto; display:block; }
-        .toggle-switch { position:relative; width:48px; height:26px; border-radius:30px; cursor:pointer; transition:background 0.3s; }
-        .toggle-switch .slider { position:absolute; top:3px; left:3px; width:20px; height:20px; background:white; border-radius:50%; transition:0.3s; }
-        .toggle-switch.active .slider { left:25px; }
+        body.dark .list-item-actions button { background:#3d3d5c; color:#e2e8f0; }
+        body.dark .list-item-actions button:active { background:#4d4d6c; }
+        body.dark .list-item-actions .del { background:#5a2a2a; color:#fc8181; }
+        body.dark .list-item-actions .edit { background:#1a3a2a; color:#68d391; }
 
-        .progress-bar { width:100%; height:8px; background:#eef2f6; border-radius:30px; overflow:hidden; margin-top:6px; }
-        .progress-bar .fill { height:100%; border-radius:30px; transition:width 0.5s ease; background:#0f6e4a; }
-        .target-card { background:white; border-radius:16px; padding:12px 14px; border:1px solid #eef2f6; margin-bottom:16px; }
-        .target-card .label { font-size:12px; font-weight:600; color:#6b7a8a; text-transform:uppercase; }
-        .target-card .value { font-size:16px; font-weight:700; color:#1a2634; }
-        .target-card .progress-text { font-size:12px; font-weight:600; color:#0f6e4a; }
+        .product-item { display:flex; align-items:center; justify-content:space-between; padding:10px 12px; background:#f8faff; border-radius:12px; border:1px solid #eef2f6; margin-bottom:8px; }
+        .product-item .qty-btn { width:32px; height:32px; border-radius:30px; border:none; background:#eef2f6; font-weight:700; font-size:16px; cursor:pointer; }
+        .product-item .qty-btn:active { background:#dce3ec; }
+        .product-item .qty-num { font-weight:700; font-size:16px; min-width:28px; text-align:center; }
+        body.dark .product-item { background:#2d2d44; border-color:#3d3d5c; }
+        body.dark .product-item .qty-btn { background:#3d3d5c; color:#e2e8f0; }
+        body.dark .product-item .qty-btn:active { background:#4d4d6c; }
+
+        .kasbon-item, .supplier-item, .titipan-item, .promo-item, .hutang-item, .pelanggan-item { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; background:white; border-radius:12px; border:1px solid #eef2f6; margin-bottom:8px; flex-wrap:wrap; gap:6px; }
+        .kasbon-item .nama, .supplier-item .nama, .hutang-item .nama, .pelanggan-item .nama { font-weight:600; }
+        .kasbon-item .jumlah { font-weight:700; color:#b91c1c; }
+        .kasbon-item .tgl, .kasbon-item .nomor, .pelanggan-item .nomor, .supplier-item .telp, .hutang-item .tgl { font-size:11px; color:#6b7a8a; }
+        body.dark .kasbon-item, body.dark .supplier-item, body.dark .titipan-item, body.dark .promo-item, body.dark .hutang-item, body.dark .pelanggan-item { background:#2d2d44; border-color:#3d3d5c; }
+        body.dark .kasbon-item .nama, body.dark .supplier-item .nama, body.dark .hutang-item .nama, body.dark .pelanggan-item .nama { color:#e2e8f0; }
+        body.dark .kasbon-item .jumlah { color:#fc8181; }
+        body.dark .kasbon-item .tgl, body.dark .kasbon-item .nomor, body.dark .pelanggan-item .nomor, body.dark .supplier-item .telp, body.dark .hutang-item .tgl { color:#a0aec0; }
+
+        .transaksi-item { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border-radius:12px; border:1px solid #eef2f6; margin-bottom:8px; transition:background 0.2s; }
+        .transaksi-item.pemasukan { background:#f0fdf4; border-color:#bbf7d0; }
+        .transaksi-item.pengeluaran { background:#fef2f2; border-color:#fecaca; }
+        .transaksi-item .info { flex:1; min-width:0; }
+        .transaksi-item .info .deskripsi { font-weight:600; font-size:14px; }
+        .transaksi-item .info .tanggal { font-size:11px; color:#6b7a8a; }
+        .transaksi-item .info .detail-items { font-size:11px; color:#6b7a8a; margin-top:2px; }
+        .transaksi-item .jumlah { font-weight:700; font-size:15px; white-space:nowrap; margin-left:10px; }
+        .transaksi-item .jumlah.plus { color:#0f6e4a; }
+        .transaksi-item .jumlah.minus { color:#b91c1c; }
+        body.dark .transaksi-item { border-color:#3d3d5c; }
+        body.dark .transaksi-item.pemasukan { background:#1a3a2a; border-color:#2a5a3a; }
+        body.dark .transaksi-item.pengeluaran { background:#3a1a1a; border-color:#5a2a2a; }
+        body.dark .transaksi-item .info .deskripsi { color:#e2e8f0; }
+        body.dark .transaksi-item .info .tanggal, body.dark .transaksi-item .info .detail-items { color:#a0aec0; }
+        body.dark .transaksi-item .jumlah.plus { color:#68d391; }
+        body.dark .transaksi-item .jumlah.minus { color:#fc8181; }
 
         .modal-overlay { position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:999; animation:fadeIn 0.2s ease; }
         .modal-overlay .modal-box { background:white; border-radius:20px; padding:24px; max-width:380px; width:90%; box-shadow:0 20px 60px rgba(0,0,0,0.3); animation:slideUp 0.3s ease; }
-        .modal-overlay .modal-box .modal-title { font-size:18px; font-weight:700; color:#1a2634; margin-bottom:8px; }
+        .modal-overlay .modal-box .modal-title { font-size:18px; font-weight:700; margin-bottom:8px; }
         .modal-overlay .modal-box .modal-body { font-size:14px; color:#4b5a6a; margin-bottom:20px; line-height:1.6; }
         .modal-overlay .modal-box .modal-actions { display:flex; gap:10px; justify-content:flex-end; }
         .modal-overlay .modal-box .modal-actions button { padding:10px 24px; border-radius:12px; font-weight:600; border:none; cursor:pointer; transition:all 0.15s; }
@@ -253,390 +307,122 @@
         @keyframes fadeIn { 0%{ opacity:0; } 100%{ opacity:1; } }
         @keyframes slideUp { 0%{ opacity:0; transform:translateY(30px) scale(0.95); } 100%{ opacity:1; transform:translateY(0) scale(1); } }
 
-        .transaksi-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 14px;
-            border-radius: 12px;
-            border: 1px solid #eef2f6;
-            margin-bottom: 8px;
-            transition: background 0.2s;
-        }
-        .transaksi-item.pemasukan {
-            background: #f0fdf4;
-            border-color: #bbf7d0;
-        }
-        .transaksi-item.pengeluaran {
-            background: #fef2f2;
-            border-color: #fecaca;
-        }
-        .transaksi-item .info {
-            flex: 1;
-            min-width: 0;
-        }
-        .transaksi-item .info .deskripsi {
-            font-weight: 600;
-            font-size: 14px;
-            color: #1a2634;
-        }
-        .transaksi-item .info .tanggal {
-            font-size: 11px;
-            color: #6b7a8a;
-        }
-        .transaksi-item .info .detail-items {
-            font-size: 11px;
-            color: #6b7a8a;
-            margin-top: 2px;
-        }
-        .transaksi-item .jumlah {
-            font-weight: 700;
-            font-size: 15px;
-            white-space: nowrap;
-            margin-left: 10px;
-        }
-        .transaksi-item .jumlah.plus {
-            color: #0f6e4a;
-        }
-        .transaksi-item .jumlah.minus {
-            color: #b91c1c;
-        }
-        body.dark .transaksi-item {
-            border-color: #3d3d5c;
-        }
-        body.dark .transaksi-item.pemasukan {
-            background: #1a3a2a;
-            border-color: #2a5a3a;
-        }
-        body.dark .transaksi-item.pengeluaran {
-            background: #3a1a1a;
-            border-color: #5a2a2a;
-        }
-        body.dark .transaksi-item .info .deskripsi {
-            color: #e2e8f0;
-        }
-        body.dark .transaksi-item .info .tanggal,
-        body.dark .transaksi-item .info .detail-items {
-            color: #a0aec0;
-        }
-        body.dark .transaksi-item .jumlah.plus {
-            color: #68d391;
-        }
-        body.dark .transaksi-item .jumlah.minus {
-            color: #fc8181;
-        }
+        .btn-tap { min-height:48px; transition:all 0.15s ease; }
+        .btn-tap:active { transform:scale(0.95); opacity:0.8; }
 
-        .titipan-item-kalkulator {
-            background: white;
-            border-radius: 1.2rem;
-            padding: 0.75rem 1rem;
-            border: 1px solid #eef2f6;
-            margin-bottom: 0.75rem;
-            transition: 0.25s;
-        }
-        .titipan-item-kalkulator:hover { border-color: #0f6e4a; background: rgba(0,0,0,0.02); }
-        .titipan-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 600;
-            color: #1a2634;
-            margin-bottom: 0.5rem;
-        }
-        .titipan-header .nama-item { font-size: 1rem; }
-        .titipan-header .harga-info {
-            font-size: 0.85rem;
-            background: rgba(15,110,74,0.1);
-            padding: 0.1rem 0.8rem;
-            border-radius: 2rem;
-            border: 1px solid #0f6e4a;
-            color: #0f6e4a;
-        }
-        .titipan-input-group {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 0.5rem;
-            align-items: center;
-        }
-        .titipan-input-group label {
-            font-size: 0.65rem;
-            color: #6b7a8a;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
-            text-align: center;
-        }
-        .titipan-input {
-            background: white;
-            border: 1px solid #dce3ec;
-            border-radius: 1rem;
-            padding: 0.5rem 0.25rem;
-            width: 100%;
-            color: #1a2634;
-            font-weight: 700;
-            font-size: 0.95rem;
-            text-align: center;
-            transition: all 0.2s;
-            outline: none;
-        }
-        .titipan-input:focus {
-            border-color: #0f6e4a;
-            box-shadow: 0 0 0 3px rgba(15,110,74,0.2);
-        }
-        .titipan-input::placeholder {
-            color: #a0aec0;
-            font-weight: 400;
-            font-size: 0.7rem;
-        }
-        .titipan-input-rusak {
-            border-color: #f59e0b;
-        }
-        .titipan-input-rusak:focus {
-            border-color: #fbbf24;
-            box-shadow: 0 0 0 3px rgba(245,158,11,0.2);
-        }
-        body.dark .titipan-item-kalkulator {
-            background: #2d2d44;
-            border-color: #3d3d5c;
-        }
-        body.dark .titipan-item-kalkulator:hover {
-            border-color: #68d391;
-            background: rgba(255,255,255,0.05);
-        }
-        body.dark .titipan-header { color: #e2e8f0; }
-        body.dark .titipan-header .harga-info {
-            background: rgba(104,211,145,0.15);
-            border-color: #68d391;
-            color: #68d391;
-        }
-        body.dark .titipan-input {
-            background: #2d2d44;
-            border-color: #3d3d5c;
-            color: #e2e8f0;
-        }
-        body.dark .titipan-input:focus {
-            border-color: #68d391;
-            box-shadow: 0 0 0 3px rgba(104,211,145,0.2);
-        }
-        body.dark .titipan-input::placeholder { color: #6b7a8a; }
-        body.dark .titipan-input-rusak {
-            border-color: #f59e0b;
-        }
-        body.dark .titipan-input-rusak:focus {
-            border-color: #fbbf24;
-            box-shadow: 0 0 0 3px rgba(245,158,11,0.2);
-        }
-        .titipan-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.5rem;
-            margin: 1.5rem 0;
-        }
-        .titipan-stat-card {
-            background: white;
-            border-radius: 1.2rem;
-            padding: 0.6rem 0.2rem;
-            text-align: center;
-            border: 1px solid #eef2f6;
-            transition: 0.2s;
-        }
-        .titipan-stat-card:hover {
-            transform: translateY(-3px);
-            border-color: #0f6e4a;
-            box-shadow: 0 0 20px rgba(15,110,74,0.08);
-        }
-        .titipan-stat-label {
-            font-size: 0.6rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: #6b7a8a;
-            font-weight: 600;
-        }
-        .titipan-stat-value {
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: #0f6e4a;
-            margin-top: 0.1rem;
-        }
-        body.dark .titipan-stat-card {
-            background: #2d2d44;
-            border-color: #3d3d5c;
-        }
-        body.dark .titipan-stat-card:hover {
-            border-color: #68d391;
-            box-shadow: 0 0 20px rgba(104,211,145,0.08);
-        }
-        body.dark .titipan-stat-label { color: #a0aec0; }
-        body.dark .titipan-stat-value { color: #68d391; }
-        .table-wrapper-titipan {
-            background: white;
-            border-radius: 1.2rem;
-            padding: 0.5rem;
-            border: 1px solid #eef2f6;
-            max-height: 220px;
-            overflow-y: auto;
-            margin: 0.75rem 0;
-        }
-        .table-wrapper-titipan table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.7rem;
-        }
-        .table-wrapper-titipan th {
-            background: #f0f7ff;
-            color: #1e3a5f;
-            font-weight: 700;
-            text-transform: uppercase;
-            padding: 0.4rem 0.2rem;
-            letter-spacing: 0.3px;
-            position: sticky;
-            top: 0;
-            backdrop-filter: blur(4px);
-        }
-        .table-wrapper-titipan td {
-            padding: 0.3rem 0.2rem;
-            text-align: center;
-            color: #1a2634;
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-        }
-        .table-wrapper-titipan tr:hover td {
-            background: rgba(15,110,74,0.04);
-        }
-        .badge-rusak-titipan {
-            background: #f59e0b20;
-            color: #c4531a;
-            padding: 0.1rem 0.4rem;
-            border-radius: 1rem;
-            font-size: 0.6rem;
-            font-weight: 700;
-        }
-        body.dark .table-wrapper-titipan {
-            background: #2d2d44;
-            border-color: #3d3d5c;
-        }
-        body.dark .table-wrapper-titipan th {
-            background: #1e2a44;
-            color: #90cdf4;
-        }
-        body.dark .table-wrapper-titipan td {
-            color: #e2e8f0;
-            border-bottom-color: rgba(255,255,255,0.05);
-        }
-        body.dark .table-wrapper-titipan tr:hover td {
-            background: rgba(104,211,145,0.08);
-        }
-        body.dark .badge-rusak-titipan {
-            background: #f59e0b30;
-            color: #fbbf24;
-        }
-        .btn-reset-titipan {
-            background: rgba(0,0,0,0.04);
-            border: 1px solid #0f6e4a;
-            border-radius: 2rem;
-            padding: 0.5rem 1.5rem;
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: #0f6e4a;
-            cursor: pointer;
-            transition: all 0.25s;
-            width: fit-content;
-            margin: 0.5rem auto 0;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        .btn-reset-titipan:hover {
-            background: #0f6e4a;
-            color: white;
-            box-shadow: 0 0 20px rgba(15,110,74,0.3);
-            transform: translateY(-2px);
-        }
-        body.dark .btn-reset-titipan {
-            background: rgba(255,255,255,0.05);
-            border-color: #68d391;
-            color: #68d391;
-        }
-        body.dark .btn-reset-titipan:hover {
-            background: #68d391;
-            color: #1a1a2e;
-            box-shadow: 0 0 20px rgba(104,211,145,0.3);
-        }
-        .titipan-auto-save {
-            text-align: center;
-            font-size: 0.55rem;
-            color: #6b7a8a;
-            margin-top: 0.3rem;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-        }
-        body.dark .titipan-auto-save { color: #a0aec0; }
+        .toggle-switch { position:relative; width:48px; height:26px; background:#dce3ec; border-radius:30px; cursor:pointer; transition:background 0.3s; }
+        .toggle-switch .slider { position:absolute; top:3px; left:3px; width:20px; height:20px; background:white; border-radius:50%; transition:0.3s; }
+        .toggle-switch.active { background:#0f6e4a; }
+        .toggle-switch.active .slider { left:25px; }
+        body.dark .toggle-switch { background:#3d3d5c; }
+        body.dark .toggle-switch.active { background:#68d391; }
+        body.dark .toggle-switch .slider { background:#e2e8f0; }
+        body.dark .toggle-switch.active .slider { background:white; }
 
-        /* ===== TOMBOL COPY ===== */
-        .copy-btn {
-            background: transparent;
-            border: none;
-            color: #1e3a5f;
-            cursor: pointer;
-            padding: 2px 6px;
-            border-radius: 6px;
-            font-size: 12px;
-            transition: 0.2s;
-        }
-        .copy-btn:hover { background: #eef2f6; }
-        .copy-btn.copied { color: #0f6e4a; }
-        body.dark .copy-btn { color: #90cdf4; }
-        body.dark .copy-btn:hover { background: #3d3d5c; }
-        body.dark .copy-btn.copied { color: #68d391; }
+        .qris-img { max-width:180px; width:100%; height:auto; border-radius:12px; margin:0 auto; display:block; }
 
-        /* ===== INFO / TIPS ===== */
-        .info-tips-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        .info-tips-list li {
-            padding: 8px 0;
-            border-bottom: 1px solid #eef2f6;
-            display: flex;
-            gap: 10px;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-        .info-tips-list li:last-child { border-bottom: none; }
-        .info-tips-list li i { color: #0f6e4a; margin-top: 2px; min-width: 20px; }
-        body.dark .info-tips-list li { border-color: #3d3d5c; }
-        body.dark .info-tips-list li i { color: #68d391; }
+        .progress-bar { width:100%; height:8px; background:#eef2f6; border-radius:30px; overflow:hidden; margin-top:6px; }
+        .progress-bar .fill { height:100%; border-radius:30px; transition:width 0.5s ease; background:#0f6e4a; }
+        .target-card { background:white; border-radius:16px; padding:12px 14px; border:1px solid #eef2f6; margin-bottom:16px; }
+        .target-card .label { font-size:12px; font-weight:600; color:#6b7a8a; text-transform:uppercase; }
+        .target-card .value { font-size:16px; font-weight:700; }
+        .target-card .progress-text { font-size:12px; font-weight:600; color:#0f6e4a; }
+        body.dark .target-card { background:#2d2d44; border-color:#3d3d5c; }
+        body.dark .target-card .label { color:#a0aec0; }
+        body.dark .target-card .value { color:#e2e8f0; }
+        body.dark .target-card .progress-text { color:#68d391; }
 
+        .copy-btn { background:transparent; border:none; color:#1e3a5f; cursor:pointer; padding:2px 6px; border-radius:6px; font-size:12px; transition:0.2s; }
+        .copy-btn:hover { background:#eef2f6; }
+        .copy-btn.copied { color:#0f6e4a; }
+        body.dark .copy-btn { color:#90cdf4; }
+        body.dark .copy-btn:hover { background:#3d3d5c; }
+        body.dark .copy-btn.copied { color:#68d391; }
+
+        .titipan-item-kalkulator { background:white; border-radius:1.2rem; padding:0.75rem 1rem; border:1px solid #eef2f6; margin-bottom:0.75rem; transition:0.25s; }
+        .titipan-item-kalkulator:hover { border-color:#0f6e4a; background:rgba(0,0,0,0.02); }
+        .titipan-header { display:flex; justify-content:space-between; align-items:center; font-weight:600; margin-bottom:0.5rem; }
+        .titipan-header .nama-item { font-size:1rem; }
+        .titipan-header .harga-info { font-size:0.85rem; background:rgba(15,110,74,0.1); padding:0.1rem 0.8rem; border-radius:2rem; border:1px solid #0f6e4a; color:#0f6e4a; }
+        .titipan-input-group { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.5rem; align-items:center; }
+        .titipan-input-group label { font-size:0.65rem; color:#6b7a8a; font-weight:600; text-transform:uppercase; letter-spacing:0.3px; text-align:center; }
+        .titipan-input { background:white; border:1px solid #dce3ec; border-radius:1rem; padding:0.5rem 0.25rem; width:100%; color:#1a2634; font-weight:700; font-size:0.95rem; text-align:center; transition:all 0.2s; outline:none; }
+        .titipan-input:focus { border-color:#0f6e4a; box-shadow:0 0 0 3px rgba(15,110,74,0.2); }
+        .titipan-input::placeholder { color:#a0aec0; font-weight:400; font-size:0.7rem; }
+        .titipan-input-rusak { border-color:#f59e0b; }
+        .titipan-input-rusak:focus { border-color:#fbbf24; box-shadow:0 0 0 3px rgba(245,158,11,0.2); }
+        body.dark .titipan-item-kalkulator { background:#2d2d44; border-color:#3d3d5c; }
+        body.dark .titipan-item-kalkulator:hover { border-color:#68d391; background:rgba(255,255,255,0.05); }
+        body.dark .titipan-header { color:#e2e8f0; }
+        body.dark .titipan-header .harga-info { background:rgba(104,211,145,0.15); border-color:#68d391; color:#68d391; }
+        body.dark .titipan-input { background:#2d2d44; border-color:#3d3d5c; color:#e2e8f0; }
+        body.dark .titipan-input:focus { border-color:#68d391; box-shadow:0 0 0 3px rgba(104,211,145,0.2); }
+        body.dark .titipan-input::placeholder { color:#6b7a8a; }
+        body.dark .titipan-input-rusak { border-color:#f59e0b; }
+        body.dark .titipan-input-rusak:focus { border-color:#fbbf24; box-shadow:0 0 0 3px rgba(245,158,11,0.2); }
+
+        .titipan-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem; margin:1.5rem 0; }
+        .titipan-stat-card { background:white; border-radius:1.2rem; padding:0.6rem 0.2rem; text-align:center; border:1px solid #eef2f6; transition:0.2s; }
+        .titipan-stat-card:hover { transform:translateY(-3px); border-color:#0f6e4a; box-shadow:0 0 20px rgba(15,110,74,0.08); }
+        .titipan-stat-label { font-size:0.6rem; text-transform:uppercase; letter-spacing:0.5px; color:#6b7a8a; font-weight:600; }
+        .titipan-stat-value { font-size:1.2rem; font-weight:800; color:#0f6e4a; margin-top:0.1rem; }
+        body.dark .titipan-stat-card { background:#2d2d44; border-color:#3d3d5c; }
+        body.dark .titipan-stat-card:hover { border-color:#68d391; box-shadow:0 0 20px rgba(104,211,145,0.08); }
+        body.dark .titipan-stat-label { color:#a0aec0; }
+        body.dark .titipan-stat-value { color:#68d391; }
+
+        .table-wrapper-titipan { background:white; border-radius:1.2rem; padding:0.5rem; border:1px solid #eef2f6; max-height:220px; overflow-y:auto; margin:0.75rem 0; }
+        .table-wrapper-titipan table { width:100%; border-collapse:collapse; font-size:0.7rem; }
+        .table-wrapper-titipan th { background:#f0f7ff; color:#1e3a5f; font-weight:700; text-transform:uppercase; padding:0.4rem 0.2rem; letter-spacing:0.3px; position:sticky; top:0; backdrop-filter:blur(4px); }
+        .table-wrapper-titipan td { padding:0.3rem 0.2rem; text-align:center; color:#1a2634; border-bottom:1px solid rgba(0,0,0,0.05); }
+        .table-wrapper-titipan tr:hover td { background:rgba(15,110,74,0.04); }
+        .badge-rusak-titipan { background:#f59e0b20; color:#c4531a; padding:0.1rem 0.4rem; border-radius:1rem; font-size:0.6rem; font-weight:700; }
+        body.dark .table-wrapper-titipan { background:#2d2d44; border-color:#3d3d5c; }
+        body.dark .table-wrapper-titipan th { background:#1e2a44; color:#90cdf4; }
+        body.dark .table-wrapper-titipan td { color:#e2e8f0; border-bottom-color:rgba(255,255,255,0.05); }
+        body.dark .table-wrapper-titipan tr:hover td { background:rgba(104,211,145,0.08); }
+        body.dark .badge-rusak-titipan { background:#f59e0b30; color:#fbbf24; }
+
+        .btn-reset-titipan { background:rgba(0,0,0,0.04); border:1px solid #0f6e4a; border-radius:2rem; padding:0.5rem 1.5rem; font-size:0.8rem; font-weight:700; color:#0f6e4a; cursor:pointer; transition:all 0.25s; width:fit-content; margin:0.5rem auto 0; display:flex; align-items:center; gap:0.5rem; }
+        .btn-reset-titipan:hover { background:#0f6e4a; color:white; box-shadow:0 0 20px rgba(15,110,74,0.3); transform:translateY(-2px); }
+        body.dark .btn-reset-titipan { background:rgba(255,255,255,0.05); border-color:#68d391; color:#68d391; }
+        body.dark .btn-reset-titipan:hover { background:#68d391; color:#1a1a2e; box-shadow:0 0 20px rgba(104,211,145,0.3); }
+
+        .titipan-auto-save { text-align:center; font-size:0.55rem; color:#6b7a8a; margin-top:0.3rem; font-weight:600; letter-spacing:0.5px; }
+        body.dark .titipan-auto-save { color:#a0aec0; }
+
+        .info-tips-list { list-style:none; padding:0; margin:0; }
+        .info-tips-list li { padding:8px 0; border-bottom:1px solid #eef2f6; display:flex; gap:10px; font-size:14px; line-height:1.5; }
+        .info-tips-list li:last-child { border-bottom:none; }
+        .info-tips-list li i { color:#0f6e4a; margin-top:2px; min-width:20px; }
+        body.dark .info-tips-list li { border-color:#3d3d5c; }
+        body.dark .info-tips-list li i { color:#68d391; }
+
+        /* ===== PRINT ===== */
         @media print {
-            .no-print, .menu-item, .back-btn, .info-box, .form-card, 
-            #btn-export-excel, #btn-export-pdf, .btn-tap, .list-item-actions,
-            header .flex .text-xl, .status-badge, #search-container,
-            .target-card, .modal-overlay, .sticky-footer, .btn-reset-titipan,
-            .copy-btn, #search-kasbon, #search-pelanggan {
-                display: none !important;
-            }
-            .print-only { display: block !important; }
-            body { background: white !important; color: black !important; font-size: 12px; }
-            .view-container { display: block !important; animation: none !important; }
-            .bg-white, .card-summary { background: white !important; border: 1px solid #ccc !important; box-shadow: none !important; }
-            #laporan-detail { border: none !important; padding: 0 !important; }
-            #laporan-detail .flex { padding: 6px 0; border-bottom: 1px solid #eee; }
-            .print-header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid #1e3a5f; padding-bottom: 10px; }
-            .print-header h1 { font-size: 24px; font-weight: 700; margin: 0; }
-            .print-header p { margin: 4px 0; font-size: 14px; color: #555; }
-            .print-header .tanggal { font-size: 14px; font-weight: 600; margin-top: 6px; }
-            table.print-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 12px; }
-            table.print-table th { background: #1e3a5f; color: white; padding: 8px 10px; text-align: left; border: 1px solid #1e3a5f; }
-            table.print-table td { padding: 6px 10px; border: 1px solid #ddd; }
-            table.print-table tr:nth-child(even) { background: #f9f9f9; }
-            .print-summary { margin-top: 20px; border-top: 2px solid #1e3a5f; padding-top: 12px; }
-            .print-summary .row { display: flex; justify-content: space-between; padding: 4px 0; }
-            .print-summary .total { font-weight: 700; font-size: 14px; }
-            .print-footer { text-align: center; font-size: 10px; color: #888; margin-top: 30px; border-top: 1px solid #ddd; padding-top: 10px; }
-            .print-table-detail { margin-top: 20px; }
-            .print-table-detail th { background: #0f6e4a; }
+            .no-print { display:none !important; }
+            .print-only { display:block !important; }
+            body { background:white !important; color:black !important; font-size:12px; }
+            .view-container { display:block !important; animation:none !important; }
+            .bg-white, .card-summary { background:white !important; border:1px solid #ccc !important; box-shadow:none !important; }
+            #laporan-detail { border:none !important; padding:0 !important; }
+            #laporan-detail .flex { padding:6px 0; border-bottom:1px solid #eee; }
+            .print-header { text-align:center; margin-bottom:20px; border-bottom:2px solid #1e3a5f; padding-bottom:10px; }
+            .print-header h1 { font-size:24px; font-weight:700; margin:0; }
+            .print-header p { margin:4px 0; font-size:14px; color:#555; }
+            .print-header .tanggal { font-size:14px; font-weight:600; margin-top:6px; }
+            table.print-table { width:100%; border-collapse:collapse; margin:16px 0; font-size:12px; }
+            table.print-table th { background:#1e3a5f; color:white; padding:8px 10px; text-align:left; border:1px solid #1e3a5f; }
+            table.print-table td { padding:6px 10px; border:1px solid #ddd; }
+            table.print-table tr:nth-child(even) { background:#f9f9f9; }
+            .print-summary { margin-top:20px; border-top:2px solid #1e3a5f; padding-top:12px; }
+            .print-summary .row { display:flex; justify-content:space-between; padding:4px 0; }
+            .print-summary .total { font-weight:700; font-size:14px; }
+            .print-footer { text-align:center; font-size:10px; color:#888; margin-top:30px; border-top:1px solid #ddd; padding-top:10px; }
+            .print-table-detail { margin-top:20px; }
+            .print-table-detail th { background:#0f6e4a; }
         }
-        .print-only { display: none; }
+        .print-only { display:none; }
     </style>
 </head>
 <body>
@@ -647,31 +433,27 @@
     <div id="view-dashboard" class="view-container active">
         <header class="flex items-center justify-between mb-4">
             <div>
-                <h1 class="text-xl font-bold text-[#1a2634] tracking-tight" id="warung-nama-header">Warung Berkah</h1>
+                <h1 class="text-xl font-bold text-gray-800 tracking-tight" id="warung-nama-header">Warung Berkah</h1>
                 <div class="status-badge mt-1">
                     <span class="dot"></span>
                     <span id="jam-buka-display">08:00–21:00</span>
                 </div>
             </div>
             <div class="flex items-center gap-3 no-print">
-                <button id="btn-info-app" class="text-[#1a2634] text-xl p-2 rounded-full hover:bg-[#eef2f6] transition" title="Informasi">
-                    <i class="fas fa-info-circle"></i>
-                </button>
-                <button id="btn-settings-app" class="text-[#1a2634] text-xl p-2 rounded-full hover:bg-[#eef2f6] transition">
-                    <i class="fas fa-cog"></i>
-                </button>
+                <button id="btn-info-app" class="text-gray-800 text-xl p-2 rounded-full hover:bg-gray-100 transition" title="Informasi">ℹ️</button>
+                <button id="btn-settings-app" class="text-gray-800 text-xl p-2 rounded-full hover:bg-gray-100 transition">⚙️</button>
             </div>
         </header>
 
         <!-- TARGET PENJUALAN -->
         <div class="target-card no-print" id="target-card">
             <div class="flex justify-between items-center">
-                <span class="label"><i class="fas fa-bullseye mr-1 text-[#1e3a5f]"></i> Target Hari Ini</span>
+                <span class="label">🎯 Target Hari Ini</span>
                 <span class="progress-text" id="target-progress-text">0%</span>
             </div>
             <div class="flex justify-between items-center mt-1">
                 <span class="value" id="target-penjualan-sekarang">Rp 0</span>
-                <span class="text-sm text-[#6b7a8a]">dari <span id="target-nilai">Rp 0</span></span>
+                <span class="text-sm text-gray-500">dari <span id="target-nilai">Rp 0</span></span>
             </div>
             <div class="progress-bar">
                 <div class="fill" id="target-progress-fill" style="width:0%"></div>
@@ -681,243 +463,228 @@
         <!-- KARTU RINGKASAN -->
         <div class="grid grid-cols-4 gap-2.5 mb-6">
             <div class="card-summary text-center">
-                <div class="label"><i class="fas fa-coins mr-1 text-[#f59e0b]"></i> Penjualan</div>
+                <div class="label">💰 Penjualan</div>
                 <div class="value" id="summary-penjualan">Rp 0</div>
             </div>
             <div class="card-summary text-center">
-                <div class="label"><i class="fas fa-hand-holding-usd mr-1 text-[#dc2626]"></i> Kasbon</div>
+                <div class="label">📘 Kasbon</div>
                 <div class="value" id="summary-kasbon">Rp 0</div>
             </div>
             <div class="card-summary text-center">
-                <div class="label"><i class="fas fa-exclamation-triangle mr-1 text-[#c4531a]"></i> Menipis</div>
+                <div class="label">⚠️ Menipis</div>
                 <div class="value" id="summary-menipis">0</div>
             </div>
             <div class="card-summary text-center" style="border-color: #0f6e4a;">
-                <div class="label"><i class="fas fa-chart-line mr-1 text-[#0f6e4a]"></i> Laba Hari Ini</div>
-                <div class="value text-[#0f6e4a]" id="summary-laba">Rp 0</div>
+                <div class="label">📈 Laba</div>
+                <div class="value text-green-600" id="summary-laba">Rp 0</div>
             </div>
         </div>
 
         <!-- DAFTAR MENU -->
         <div class="space-y-3 no-print">
             <div class="menu-item" data-view="view-kasir">
-                <div class="icon-wrapper" style="background:#0f6e4a;"><i class="fas fa-cash-register"></i></div>
+                <div class="icon-wrapper" style="background:#0f6e4a;">🧾</div>
                 <div class="info"><div class="title">Kasir / POS</div><div class="desc">Cepat &amp; Praktis</div></div>
-                <span class="badge green"><i class="fas fa-bolt mr-1"></i> Aktif</span>
+                <span class="badge green">⚡ Aktif</span>
             </div>
             <div class="menu-item" data-view="view-stok">
-                <div class="icon-wrapper" style="background:#1e3a5f;"><i class="fas fa-boxes"></i></div>
+                <div class="icon-wrapper" style="background:#1e3a5f;">📦</div>
                 <div class="info"><div class="title">Manajemen Stok</div><div class="desc">Kelola produk & stok</div></div>
                 <span class="badge orange" id="badge-stok">0 menipis</span>
             </div>
             <div class="menu-item" data-view="view-kasbon">
-                <div class="icon-wrapper" style="background:#b45309;"><i class="fas fa-book"></i></div>
+                <div class="icon-wrapper" style="background:#b45309;">📖</div>
                 <div class="info"><div class="title">Buku Kasbon &amp; Utang</div><div class="desc">Kelola piutang</div></div>
                 <span class="badge red" id="badge-kasbon">0 orang</span>
             </div>
             <div class="menu-item" data-view="view-modal">
-                <div class="icon-wrapper" style="background:#0f6e4a;"><i class="fas fa-wallet"></i></div>
+                <div class="icon-wrapper" style="background:#0f6e4a;">💳</div>
                 <div class="info"><div class="title">Catatan Modal &amp; Arus Kas</div><div class="desc">Kelola transaksi</div></div>
                 <span class="badge green" id="badge-saldo">Rp 0</span>
             </div>
             <div class="menu-item" data-view="view-supplier">
-                <div class="icon-wrapper" style="background:#1e3a5f;"><i class="fas fa-truck"></i></div>
+                <div class="icon-wrapper" style="background:#1e3a5f;">🚚</div>
                 <div class="info"><div class="title">Daftar Supplier</div><div class="desc">Kontak agen grosir</div></div>
                 <span class="badge" id="badge-supplier">0 kontak</span>
             </div>
             <div class="menu-item" data-view="view-hutang">
-                <div class="icon-wrapper" style="background:#b45309;"><i class="fas fa-hand-holding-usd"></i></div>
+                <div class="icon-wrapper" style="background:#b45309;">🤝</div>
                 <div class="info"><div class="title">Hutang Supplier</div><div class="desc">Utang ke distributor</div></div>
                 <span class="badge red" id="badge-hutang">Rp 0</span>
             </div>
             <div class="menu-item" data-view="view-laporan">
-                <div class="icon-wrapper" style="background:#0f6e4a;"><i class="fas fa-chart-pie"></i></div>
+                <div class="icon-wrapper" style="background:#0f6e4a;">📊</div>
                 <div class="info"><div class="title">Laporan Keuangan</div><div class="desc">Analisis laba & export</div></div>
                 <span class="badge green" id="badge-laba">Rp 0</span>
             </div>
             <div class="menu-item" data-view="view-kadaluarsa">
-                <div class="icon-wrapper" style="background:#b45309;"><i class="fas fa-calendar-times"></i></div>
+                <div class="icon-wrapper" style="background:#b45309;">📅</div>
                 <div class="info"><div class="title">Barang Kadaluarsa</div><div class="desc">Peringatan expired</div></div>
                 <span class="badge orange" id="badge-kadaluarsa">0 item</span>
             </div>
             <div class="menu-item" data-view="view-titipan">
-                <div class="icon-wrapper" style="background:#1e3a5f;"><i class="fas fa-handshake"></i></div>
+                <div class="icon-wrapper" style="background:#1e3a5f;">🤲</div>
                 <div class="info"><div class="title">Titipan Barang</div><div class="desc">Kelola & hitung setoran</div></div>
                 <span class="badge orange" id="badge-titipan">0 titipan</span>
             </div>
             <div class="menu-item" data-view="view-promosi">
-                <div class="icon-wrapper" style="background:#b45309;"><i class="fas fa-tags"></i></div>
+                <div class="icon-wrapper" style="background:#b45309;">🏷️</div>
                 <div class="info"><div class="title">Promosi &amp; Diskon</div><div class="desc">Pengaturan promo</div></div>
                 <span class="badge" id="badge-promosi">0 promo</span>
             </div>
             <div class="menu-item" data-view="view-pelanggan">
-                <div class="icon-wrapper" style="background:#1e3a5f;"><i class="fas fa-address-book"></i></div>
+                <div class="icon-wrapper" style="background:#1e3a5f;">👥</div>
                 <div class="info"><div class="title">Buku Pelanggan</div><div class="desc">Data pelanggan & kontak</div></div>
                 <span class="badge" id="badge-pelanggan">0 pelanggan</span>
             </div>
             <div class="menu-item" data-view="view-profil">
-                <div class="icon-wrapper" style="background:#1e3a5f;"><i class="fas fa-store"></i></div>
+                <div class="icon-wrapper" style="background:#1e3a5f;">🏪</div>
                 <div class="info"><div class="title">Profil Warung</div><div class="desc">Alamat &amp; QRIS</div></div>
-                <span class="badge"><i class="fas fa-qrcode mr-1"></i> QRIS</span>
+                <span class="badge">📱 QRIS</span>
             </div>
         </div>
-        <div class="text-center text-[10px] text-[#6b7a8a] mt-8 opacity-60 no-print"><i class="fas fa-store-alt mr-1"></i> WarungKu v5 · Data tersimpan di browser</div>
+        <div class="text-center text-[10px] text-gray-500 mt-8 opacity-60 no-print">🏪 WarungKu v5 · Data tersimpan di browser</div>
     </div>
 
     <!-- ==================== VIEW PENGATURAN APLIKASI ==================== -->
     <div id="view-settings-app" class="view-container">
         <div class="flex items-center gap-3 mb-5">
-            <button class="back-btn no-print" data-back="view-dashboard"><i class="fas fa-arrow-left"></i></button>
-            <h2 class="text-xl font-bold text-[#1a2634]"><i class="fas fa-sliders-h text-[#1e3a5f] mr-2"></i>Pengaturan Aplikasi</h2>
+            <button class="back-btn no-print" data-back="view-dashboard">←</button>
+            <h2 class="text-xl font-bold text-gray-800">⚙️ Pengaturan Aplikasi</h2>
         </div>
         <div class="form-card">
-            <label class="block text-sm font-semibold text-[#6b7a8a] mb-1">Nama Toko</label>
-            <input type="text" id="app-nama-toko" placeholder="Nama toko" class="w-full p-3 rounded-xl border border-[#dce3ec] mb-4" />
-            <label class="block text-sm font-semibold text-[#6b7a8a] mb-1">Jam Buka</label>
-            <input type="text" id="app-jam-buka" placeholder="Contoh: 08:00–21:00" class="w-full p-3 rounded-xl border border-[#dce3ec] mb-4" />
-            <label class="block text-sm font-semibold text-[#6b7a8a] mb-1">Target Penjualan Harian (Rp)</label>
-            <input type="number" id="app-target-penjualan" placeholder="Contoh: 1000000" class="w-full p-3 rounded-xl border border-[#dce3ec] mb-4" />
+            <label class="block text-sm font-semibold text-gray-500 mb-1">Nama Toko</label>
+            <input type="text" id="app-nama-toko" placeholder="Nama toko" class="w-full p-3 rounded-xl border border-gray-200 mb-4" />
+            <label class="block text-sm font-semibold text-gray-500 mb-1">Jam Buka</label>
+            <input type="text" id="app-jam-buka" placeholder="Contoh: 08:00–21:00" class="w-full p-3 rounded-xl border border-gray-200 mb-4" />
+            <label class="block text-sm font-semibold text-gray-500 mb-1">Target Penjualan Harian (Rp)</label>
+            <input type="number" id="app-target-penjualan" placeholder="Contoh: 1000000" class="w-full p-3 rounded-xl border border-gray-200 mb-4" />
             <div class="flex items-center justify-between mb-4">
-                <span class="font-semibold text-[#1a2634]">Mode Gelap</span>
+                <span class="font-semibold text-gray-800">Mode Gelap</span>
                 <div id="toggle-dark" class="toggle-switch">
                     <span class="slider"></span>
                 </div>
             </div>
-            <button id="btn-simpan-app-settings" class="bg-[#0f6e4a] text-white font-bold py-3 rounded-xl w-full">Simpan Pengaturan</button>
+            <button id="btn-simpan-app-settings" class="bg-green-600 text-white font-bold py-3 rounded-xl w-full">💾 Simpan Pengaturan</button>
         </div>
         <div class="form-card">
-            <h4 class="font-semibold text-[#1a2634] text-sm mb-3"><i class="fas fa-database mr-2 text-[#1e3a5f]"></i>Backup & Restore Data</h4>
-            <p class="text-xs text-[#6b7a8a] mb-3">Simpan semua data warung ke file JSON agar bisa dipindah HP / di-restore.</p>
+            <h4 class="font-semibold text-gray-800 text-sm mb-3">💾 Backup & Restore Data</h4>
+            <p class="text-xs text-gray-500 mb-3">Simpan semua data warung ke file JSON agar bisa dipindah HP / di-restore.</p>
             <div class="grid grid-cols-2 gap-2">
-                <button id="btn-download-backup" class="bg-[#1e3a5f] text-white font-bold py-3 rounded-xl w-full text-sm">
-                    <i class="fas fa-download mr-1"></i> Download
-                </button>
-                <label for="input-upload-backup" class="bg-white border border-[#dce3ec] text-[#1a2634] font-bold py-3 rounded-xl w-full text-sm text-center cursor-pointer">
-                    <i class="fas fa-upload mr-1"></i> Upload
-                </label>
+                <button id="btn-download-backup" class="bg-blue-600 text-white font-bold py-3 rounded-xl w-full text-sm">⬇️ Download</button>
+                <label for="input-upload-backup" class="bg-white border border-gray-200 text-gray-800 font-bold py-3 rounded-xl w-full text-sm text-center cursor-pointer">⬆️ Upload</label>
                 <input type="file" id="input-upload-backup" accept=".json,application/json" class="hidden" />
             </div>
-            <p class="text-[10px] text-[#6b7a8a] mt-2 text-center">File: warungku-backup-YYYY-MM-DD.json</p>
+            <p class="text-[10px] text-gray-500 mt-2 text-center">File: warungku-backup-YYYY-MM-DD.json</p>
         </div>
-        <div class="bg-white rounded-2xl p-4 border border-[#eef2f6] text-sm text-[#6b7a8a]">
-            <i class="fas fa-info-circle mr-2"></i> Pengaturan ini mempengaruhi tampilan aplikasi (nama toko, jam buka, tema, dan target penjualan).
-        </div>
+        <div class="bg-white rounded-2xl p-4 border text-sm text-gray-500">ℹ️ Pengaturan ini mempengaruhi tampilan aplikasi (nama toko, jam buka, tema, dan target penjualan).</div>
     </div>
 
-<!-- ==================== VIEW INFO (BARU - PROFESIONAL) ==================== -->
-<div id="view-info" class="view-container">
-    <div class="flex items-center gap-3 mb-5">
-        <button class="back-btn no-print" data-back="view-dashboard"><i class="fas fa-arrow-left"></i></button>
-        <h2 class="text-xl font-bold text-[#1a2634]"><i class="fas fa-info-circle text-[#0f6e4a] mr-2"></i>Tentang WarungKu</h2>
-    </div>
+    <!-- ==================== VIEW INFO ==================== -->
+    <div id="view-info" class="view-container">
+        <div class="flex items-center gap-3 mb-5">
+            <button class="back-btn no-print" data-back="view-dashboard">←</button>
+            <h2 class="text-xl font-bold text-gray-800">ℹ️ Tentang WarungKu</h2>
+        </div>
 
-    <!-- About -->
-    <div class="bg-white rounded-2xl p-5 border border-[#eef2f6] mb-4">
-        <div class="flex items-center gap-3 mb-3">
-            <div class="w-12 h-12 rounded-xl bg-[#0f6e4a] flex items-center justify-center text-white text-2xl shadow-md">
-                <i class="fas fa-store-alt"></i>
+        <div class="bg-white rounded-2xl p-5 border mb-4">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-12 h-12 rounded-xl bg-green-600 flex items-center justify-center text-white text-2xl shadow-md">🏪</div>
+                <div>
+                    <h3 class="font-bold text-lg text-gray-800">WarungKu</h3>
+                    <p class="text-xs text-gray-500">Aplikasi Manajemen Warung Mandiri v5.0</p>
+                </div>
             </div>
-            <div>
-                <h3 class="font-bold text-lg text-[#1a2634]">WarungKu</h3>
-                <p class="text-xs text-[#6b7a8a]">Aplikasi Manajemen Warung Mandiri v5.0</p>
+            <div class="text-sm text-gray-600 space-y-2 leading-relaxed">
+                <p><strong>Tahun Rilis:</strong> 2025</p>
+                <p><strong>Pengembang:</strong> <span class="font-semibold text-gray-800">AAF Group</span> · <span class="font-semibold text-gray-800">PasirPogorCell</span></p>
+                <p><strong>Tujuan:</strong> Memberdayakan pedagang kecil dan warung kelontong di Indonesia dengan alat manajemen yang sederhana, cepat, dan dapat diandalkan – tanpa perlu koneksi internet dan tanpa biaya berlangganan.</p>
+                <p><strong>Filosofi:</strong> Kami percaya bahwa setiap pedagang berhak mendapatkan kemudahan dalam mengelola usahanya. WarungKu hadir sebagai solusi digital yang <span class="font-medium text-green-600">mudah digunakan, ringan, dan tetap mengutamakan keamanan data</span> pengguna.</p>
             </div>
         </div>
-        <div class="text-sm text-[#4b5a6a] space-y-2 leading-relaxed">
-            <p><strong>Tahun Rilis:</strong> 2025</p>
-            <p><strong>Pengembang:</strong> <span class="font-semibold text-[#1a2634]">AAF Group</span> · <span class="font-semibold text-[#1a2634]">PasirPogorCell</span></p>
-            <p><strong>Tujuan:</strong> Memberdayakan pedagang kecil dan warung kelontong di Indonesia dengan alat manajemen yang sederhana, cepat, dan dapat diandalkan – tanpa perlu koneksi internet (kecuali backup) dan tanpa biaya berlangganan.</p>
-            <p><strong>Filosofi:</strong> Kami percaya bahwa setiap pedagang berhak mendapatkan kemudahan dalam mengelola usahanya. WarungKu hadir sebagai solusi digital yang <span class="font-medium text-[#0f6e4a]">mudah digunakan, ringan, dan tetap mengutamakan keamanan data</span> pengguna.</p>
+
+        <div class="bg-white rounded-2xl p-5 border mb-4">
+            <h4 class="font-bold text-gray-800 text-base mb-3">⭐ Fitur Unggulan</h4>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+                <div class="flex items-center gap-2">🧾 Kasir / POS</div>
+                <div class="flex items-center gap-2">📦 Manajemen Stok</div>
+                <div class="flex items-center gap-2">📖 Buku Kasbon</div>
+                <div class="flex items-center gap-2">💳 Arus Kas</div>
+                <div class="flex items-center gap-2">🚚 Daftar Supplier</div>
+                <div class="flex items-center gap-2">🤝 Hutang Supplier</div>
+                <div class="flex items-center gap-2">📊 Laporan & Export</div>
+                <div class="flex items-center gap-2">📅 Kadaluarsa</div>
+                <div class="flex items-center gap-2">🤲 Titipan Barang</div>
+                <div class="flex items-center gap-2">🏷️ Promosi & Diskon</div>
+                <div class="flex items-center gap-2">👥 Buku Pelanggan</div>
+                <div class="flex items-center gap-2">📱 QRIS & Profil</div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border mb-4">
+            <h4 class="font-bold text-gray-800 text-base mb-3">🛡️ Keamanan & Privasi</h4>
+            <ul class="text-sm text-gray-600 space-y-2 leading-relaxed list-disc pl-5">
+                <li>Semua data <strong>hanya disimpan di browser Anda</strong> (localStorage) – tidak ada pengiriman data ke server.</li>
+                <li>Anda dapat <strong>backup dan restore</strong> data kapan saja melalui menu Pengaturan.</li>
+                <li>Kami tidak mengumpulkan, menyimpan, atau mengakses data pribadi Anda.</li>
+                <li>Aplikasi bekerja <strong>tanpa koneksi internet</strong> (kecuali QRIS yang butuh koneksi).</li>
+            </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border mb-4">
+            <h4 class="font-bold text-gray-800 text-base mb-3">📞 Kontak & Dukungan</h4>
+            <div class="text-sm text-gray-600 space-y-1 leading-relaxed">
+                <p>📧 Email: <span class="font-medium text-gray-800">support@warungku.id</span></p>
+                <p>📱 WhatsApp: <span class="font-medium text-gray-800">+62 812-3456-7890</span></p>
+                <p>🌐 Web: <span class="font-medium text-gray-800">www.warungku.id</span></p>
+                <p class="mt-2 text-xs text-gray-500">* Kontak di atas adalah contoh. Silakan sesuaikan dengan data Anda sendiri.</p>
+            </div>
+        </div>
+
+        <div class="text-center text-xs text-gray-500 mt-2">
+            <p>© 2025 <span class="font-medium">AAF Group</span> &amp; <span class="font-medium">PasirPogorCell</span></p>
+            <p class="mt-1">Dibuat dengan ❤️ untuk UMKM Indonesia · Gratis selamanya</p>
         </div>
     </div>
-
-    <!-- Fitur Unggulan -->
-    <div class="bg-white rounded-2xl p-5 border border-[#eef2f6] mb-4">
-        <h4 class="font-bold text-[#1a2634] text-base mb-3"><i class="fas fa-star text-[#f59e0b] mr-2"></i>Fitur Unggulan</h4>
-        <div class="grid grid-cols-2 gap-3 text-sm">
-            <div class="flex items-center gap-2"><i class="fas fa-cash-register text-[#0f6e4a] w-5"></i> Kasir / POS</div>
-            <div class="flex items-center gap-2"><i class="fas fa-boxes text-[#0f6e4a] w-5"></i> Manajemen Stok</div>
-            <div class="flex items-center gap-2"><i class="fas fa-book text-[#0f6e4a] w-5"></i> Buku Kasbon</div>
-            <div class="flex items-center gap-2"><i class="fas fa-wallet text-[#0f6e4a] w-5"></i> Arus Kas</div>
-            <div class="flex items-center gap-2"><i class="fas fa-truck text-[#0f6e4a] w-5"></i> Daftar Supplier</div>
-            <div class="flex items-center gap-2"><i class="fas fa-hand-holding-usd text-[#0f6e4a] w-5"></i> Hutang Supplier</div>
-            <div class="flex items-center gap-2"><i class="fas fa-chart-pie text-[#0f6e4a] w-5"></i> Laporan & Export</div>
-            <div class="flex items-center gap-2"><i class="fas fa-calendar-times text-[#0f6e4a] w-5"></i> Kadaluarsa</div>
-            <div class="flex items-center gap-2"><i class="fas fa-handshake text-[#0f6e4a] w-5"></i> Titipan Barang</div>
-            <div class="flex items-center gap-2"><i class="fas fa-tags text-[#0f6e4a] w-5"></i> Promosi & Diskon</div>
-            <div class="flex items-center gap-2"><i class="fas fa-address-book text-[#0f6e4a] w-5"></i> Buku Pelanggan</div>
-            <div class="flex items-center gap-2"><i class="fas fa-qrcode text-[#0f6e4a] w-5"></i> QRIS & Profil</div>
-        </div>
-    </div>
-
-    <!-- Keamanan & Backup -->
-    <div class="bg-white rounded-2xl p-5 border border-[#eef2f6] mb-4">
-        <h4 class="font-bold text-[#1a2634] text-base mb-3"><i class="fas fa-shield-alt text-[#0f6e4a] mr-2"></i>Keamanan & Privasi</h4>
-        <ul class="text-sm text-[#4b5a6a] space-y-2 leading-relaxed list-disc pl-5">
-            <li>Semua data <strong>hanya disimpan di browser Anda</strong> (localStorage) – tidak ada pengiriman data ke server.</li>
-            <li>Anda dapat <strong>backup dan restore</strong> data kapan saja melalui menu Pengaturan.</li>
-            <li>Kami tidak mengumpulkan, menyimpan, atau mengakses data pribadi Anda.</li>
-            <li>Aplikasi bekerja <strong>tanpa koneksi internet</strong> (kecuali untuk backup/restore dan QRIS).</li>
-        </ul>
-    </div>
-
-    <!-- Kontak & Dukungan -->
-    <div class="bg-white rounded-2xl p-5 border border-[#eef2f6] mb-4">
-        <h4 class="font-bold text-[#1a2634] text-base mb-3"><i class="fas fa-headset text-[#0f6e4a] mr-2"></i>Kontak & Dukungan</h4>
-        <div class="text-sm text-[#4b5a6a] space-y-1 leading-relaxed">
-            <p><i class="fas fa-envelope text-[#0f6e4a] w-5"></i> Email: <span class="font-medium text-[#1a2634]">support@warungku.id</span></p>
-            <p><i class="fas fa-phone-alt text-[#0f6e4a] w-5"></i> WhatsApp: <span class="font-medium text-[#1a2634]">+62 812-3456-7890</span></p>
-            <p><i class="fas fa-globe text-[#0f6e4a] w-5"></i> Web: <span class="font-medium text-[#1a2634]">www.warungku.id</span></p>
-            <p class="mt-2 text-xs text-[#6b7a8a]">* Kontak di atas adalah contoh. Silakan sesuaikan dengan data Anda sendiri.</p>
-        </div>
-    </div>
-
-    <!-- Footer Info -->
-    <div class="text-center text-xs text-[#6b7a8a] mt-2">
-        <p>© 2025 <span class="font-medium">AAF Group</span> &amp; <span class="font-medium">PasirPogorCell</span></p>
-        <p class="mt-1">Dibuat dengan ❤️ untuk UMKM Indonesia · Gratis selamanya</p>
-    </div>
-</div>
 
     <!-- ==================== VIEW KASIR ==================== -->
     <div id="view-kasir" class="view-container">
         <div class="flex items-center gap-3 mb-5">
-            <button class="back-btn no-print" data-back="view-dashboard"><i class="fas fa-arrow-left"></i></button>
-            <h2 class="text-xl font-bold text-[#1a2634]"><i class="fas fa-cash-register text-[#0f6e4a] mr-2"></i>Kasir</h2>
-            <span class="ml-auto text-sm text-[#6b7a8a] bg-white px-3 py-1 rounded-full border border-[#eef2f6] no-print">Keranjang</span>
+            <button class="back-btn no-print" data-back="view-dashboard">←</button>
+            <h2 class="text-xl font-bold text-gray-800">🧾 Kasir</h2>
+            <span class="ml-auto text-sm text-gray-500 bg-white px-3 py-1 rounded-full border no-print">Keranjang</span>
         </div>
         <div class="info-box no-print">
-            <div class="info-title"><i class="fas fa-info-circle mr-1"></i>Fitur Kasir untuk apa?</div>
+            <div class="info-title">ℹ️ Fitur Kasir untuk apa?</div>
             <div class="info-desc">Untuk transaksi jualan harian yang cepat. Pilih produk, atur jumlah, langsung bayar. Stok akan otomatis berkurang dan masuk ke Arus Kas.</div>
             <div class="info-step"><b>Cara pakai:</b> Klik + untuk tambah ke keranjang → cek Total Belanja → klik Bayar Sekarang.</div>
         </div>
-        <div class="bg-white rounded-2xl p-4 border border-[#eef2f6] mb-4" style="padding-bottom: 120px;">
-            <h3 class="font-semibold text-[#1a2634] mb-3 text-sm"><i class="fas fa-box mr-2"></i>Produk Warung</h3>
-            <div id="search-container" class="mb-3" style="display:none;">
-                <input type="text" id="search-produk" placeholder="🔍 Cari produk..." class="w-full p-3 rounded-xl border border-[#dce3ec]" />
+        <div class="bg-white rounded-2xl p-4 border mb-4" style="padding-bottom: 120px;">
+            <h3 class="font-semibold text-gray-800 mb-3 text-sm">📦 Produk Warung</h3>
+            <div id="search-container" class="mb-3 hidden">
+                <input type="text" id="search-produk" placeholder="🔍 Cari produk..." class="w-full p-3 rounded-xl border border-gray-200" />
             </div>
             <div id="product-list"></div>
         </div>
         <div class="sticky-footer no-print">
             <div class="flex justify-between items-center mb-2">
-                <span class="font-semibold text-[#1a2634]">Total Belanja</span>
-                <span class="text-xl font-bold text-[#0f6e4a]" id="cart-total">Rp 0</span>
+                <span class="font-semibold text-gray-800">Total Belanja</span>
+                <span class="text-xl font-bold text-green-600" id="cart-total">Rp 0</span>
             </div>
-            <button id="btn-checkout" class="w-full bg-[#0f6e4a] text-white font-bold py-3.5 rounded-2xl btn-tap mt-1 shadow-sm">
-                <i class="fas fa-check-circle mr-2"></i> Bayar Sekarang
-            </button>
-            <p class="text-[10px] text-[#6b7a8a] text-center mt-2">Stok akan berkurang otomatis</p>
+            <button id="btn-checkout" class="w-full bg-green-600 text-white font-bold py-3.5 rounded-2xl btn-tap mt-1 shadow-sm">✅ Bayar Sekarang</button>
+            <p class="text-[10px] text-gray-500 text-center mt-2">Stok akan berkurang otomatis</p>
         </div>
     </div>
 
     <!-- ==================== VIEW STOK ==================== -->
     <div id="view-stok" class="view-container">
         <div class="flex items-center gap-3 mb-5">
-            <button class="back-btn no-print" data-back="view-dashboard"><i class="fas fa-arrow-left"></i></button>
-            <h2 class="text-xl font-bold text-[#1a2634]"><i class="fas fa-boxes text-[#1e3a5f] mr-2"></i>Manajemen Stok</h2>
-            <span class="ml-auto text-sm text-[#c4531a] bg-orange-light px-3 py-1 rounded-full border border-[#fddbc2] no-print" id="badge-stok2">0 menipis</span>
+            <button class="back-btn no-print" data-back="view-dashboard">←</button>
+            <h2 class="text-xl font-bold text-gray-800">📦 Manajemen Stok</h2>
+            <span class="ml-auto text-sm text-orange-500 bg-orange-100 px-3 py-1 rounded-full border border-orange-200 no-print" id="badge-stok2">0 menipis</span>
         </div>
         <div class="info-box no-print">
-            <div class="info-title"><i class="fas fa-boxes mr-1"></i>Manajemen Stok untuk apa?</div>
+            <div class="info-title">📦 Manajemen Stok untuk apa?</div>
             <div class="info-desc">Untuk mencatat semua barang warung, harga jual, harga beli, jumlah stok, dan tanggal kadaluarsa. Kalau stok <=3 akan muncul peringatan "Menipis" di dashboard.</div>
             <div class="info-step"><b>Cara pakai:</b> Isi Nama-Harga Jual-Harga Beli-Stok-Expired → Tambah Produk. Pakai tombol +/- untuk stok opname, pensil untuk edit.</div>
         </div>
@@ -929,7 +696,7 @@
                 <input type="number" id="input-stok" placeholder="Stok" />
                 <input type="date" id="input-expired" class="col-span-2" />
             </div>
-            <button id="btn-tambah-produk">+ Tambah Produk</button>
+            <button id="btn-tambah-produk">➕ Tambah Produk</button>
         </div>
         <div id="stok-list" class="space-y-1"></div>
     </div>
@@ -937,33 +704,27 @@
     <!-- ==================== VIEW KASBON ==================== -->
     <div id="view-kasbon" class="view-container">
         <div class="flex items-center gap-3 mb-5">
-            <button class="back-btn no-print" data-back="view-dashboard"><i class="fas fa-arrow-left"></i></button>
-            <h2 class="text-xl font-bold text-[#1a2634]"><i class="fas fa-book text-[#b45309] mr-2"></i>Buku Kasbon</h2>
-            <span class="ml-auto text-sm text-[#b91c1c] bg-[#fde8e8] px-3 py-1 rounded-full border border-[#f5cdcd] no-print" id="kasbon-count">0 orang</span>
+            <button class="back-btn no-print" data-back="view-dashboard">←</button>
+            <h2 class="text-xl font-bold text-gray-800">📖 Buku Kasbon</h2>
+            <span class="ml-auto text-sm text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-200 no-print" id="kasbon-count">0 orang</span>
         </div>
         <div class="info-box no-print">
-            <div class="info-title"><i class="fas fa-book mr-1"></i>Buku Kasbon untuk apa?</div>
+            <div class="info-title">📖 Buku Kasbon untuk apa?</div>
             <div class="info-desc">Catat siapa yang ngutang, berapa jumlahnya, no HP (opsional), dan tanggal transaksi. Cari pelanggan dengan cepat.</div>
             <div class="info-step"><b>Cara pakai:</b> Isi Nama, No HP (opsional), Jumlah, Tanggal → Simpan. Klik ikon salin untuk copy nomor HP.</div>
         </div>
-
-        <!-- SEARCH KASBON -->
-        <div id="search-kasbon-container" class="mb-3" style="display:none;">
-            <input type="text" id="search-kasbon" placeholder="🔍 Cari nama atau nomor..." class="w-full p-3 rounded-xl border border-[#dce3ec] bg-white dark:bg-[#2d2d44] dark:border-[#3d3d5c] dark:text-[#e2e8f0] dark:placeholder-[#6b7a8a]" />
+        <div id="search-kasbon-container" class="mb-3 hidden">
+            <input type="text" id="search-kasbon" placeholder="🔍 Cari nama atau nomor..." class="w-full p-3 rounded-xl border border-gray-200" />
         </div>
-
-        <!-- DAFTAR KASBON -->
-        <div id="kasbon-list" class="bg-white rounded-2xl p-3 border border-[#eef2f6] mb-4" style="max-height: 400px; overflow-y: auto;"></div>
-
-        <!-- FORM TAMBAH KASBON (STICKY) -->
-        <div class="sticky-footer no-print" style="margin-top: 0;">
-            <h4 class="font-semibold text-[#1a2634] text-sm mb-2"><i class="fas fa-plus-circle mr-1"></i>Tambah Kasbon</h4>
-            <div class="input-group" style="margin-top: 0;">
-                <input type="text" id="kasbon-nama" placeholder="Nama" class="flex-1 min-w-[80px] p-2.5 rounded-xl border border-[#dce3ec] text-sm dark:bg-[#2d2d44] dark:border-[#3d3d5c] dark:text-[#e2e8f0]" />
-                <input type="text" id="kasbon-nomor" placeholder="No. HP (opsional)" class="flex-1 min-w-[80px] p-2.5 rounded-xl border border-[#dce3ec] text-sm dark:bg-[#2d2d44] dark:border-[#3d3d5c] dark:text-[#e2e8f0]" />
-                <input type="number" id="kasbon-jumlah" placeholder="Jumlah (Rp)" class="flex-1 min-w-[80px] p-2.5 rounded-xl border border-[#dce3ec] text-sm dark:bg-[#2d2d44] dark:border-[#3d3d5c] dark:text-[#e2e8f0]" />
-                <input type="date" id="kasbon-tanggal" class="flex-1 min-w-[80px] p-2.5 rounded-xl border border-[#dce3ec] text-sm dark:bg-[#2d2d44] dark:border-[#3d3d5c] dark:text-[#e2e8f0]" />
-                <button id="btn-tambah-kasbon" class="bg-[#1e3a5f] text-white font-bold py-2.5 px-4 rounded-xl text-sm whitespace-nowrap"><i class="fas fa-save mr-1"></i> Simpan</button>
+        <div id="kasbon-list" class="bg-white rounded-2xl p-3 border mb-4" style="max-height:400px; overflow-y:auto;"></div>
+        <div class="sticky-footer no-print" style="margin-top:0;">
+            <h4 class="font-semibold text-gray-800 text-sm mb-2">➕ Tambah Kasbon</h4>
+            <div class="input-group" style="margin-top:0;">
+                <input type="text" id="kasbon-nama" placeholder="Nama" class="flex-1 min-w-[80px] p-2.5 rounded-xl border border-gray-200 text-sm" />
+                <input type="text" id="kasbon-nomor" placeholder="No. HP (opsional)" class="flex-1 min-w-[80px] p-2.5 rounded-xl border border-gray-200 text-sm" />
+                <input type="number" id="kasbon-jumlah" placeholder="Jumlah (Rp)" class="flex-1 min-w-[80px] p-2.5 rounded-xl border border-gray-200 text-sm" />
+                <input type="date" id="kasbon-tanggal" class="flex-1 min-w-[80px] p-2.5 rounded-xl border border-gray-200 text-sm" />
+                <button id="btn-tambah-kasbon" class="bg-blue-600 text-white font-bold py-2.5 px-4 rounded-xl text-sm whitespace-nowrap">💾 Simpan</button>
             </div>
         </div>
     </div>
@@ -971,12 +732,12 @@
     <!-- ==================== VIEW MODAL (Arus Kas) ==================== -->
     <div id="view-modal" class="view-container">
         <div class="flex items-center gap-3 mb-5">
-            <button class="back-btn no-print" data-back="view-dashboard"><i class="fas fa-arrow-left"></i></button>
-            <h2 class="text-xl font-bold text-[#1a2634]"><i class="fas fa-wallet text-[#0f6e4a] mr-2"></i>Arus Kas</h2>
-            <span class="ml-auto text-sm text-[#0f6e4a] bg-[#e3f5ec] px-3 py-1 rounded-full border border-[#b8e0cd] no-print" id="saldo-display">Rp 0</span>
+            <button class="back-btn no-print" data-back="view-dashboard">←</button>
+            <h2 class="text-xl font-bold text-gray-800">💳 Arus Kas</h2>
+            <span class="ml-auto text-sm text-green-600 bg-green-50 px-3 py-1 rounded-full border border-green-200 no-print" id="saldo-display">Rp 0</span>
         </div>
         <div class="info-box no-print">
-            <div class="info-title"><i class="fas fa-wallet mr-1"></i>Arus Kas untuk apa?</div>
+            <div class="info-title">💳 Arus Kas untuk apa?</div>
             <div class="info-desc">Untuk tahu uang keluar-masuk selain jualan. Misal: modal awal, beli kulakan, bayar listrik. Saldo otomatis dihitung: Pemasukan - Pengeluaran.</div>
             <div class="info-step"><b>Cara pakai:</b> Pilih Pemasukan/Pengeluaran → Tulis deskripsi & jumlah → Tambah Transaksi.</div>
         </div>
@@ -990,7 +751,7 @@
                 <input type="number" id="jumlah-transaksi" placeholder="Jumlah (Rp)" />
                 <input type="date" id="tanggal-transaksi" />
             </div>
-            <button id="btn-tambah-transaksi">+ Tambah Transaksi</button>
+            <button id="btn-tambah-transaksi">➕ Tambah Transaksi</button>
         </div>
         <div id="transaksi-list" class="space-y-1"></div>
     </div>
@@ -998,12 +759,12 @@
     <!-- ==================== VIEW SUPPLIER ==================== -->
     <div id="view-supplier" class="view-container">
         <div class="flex items-center gap-3 mb-5">
-            <button class="back-btn no-print" data-back="view-dashboard"><i class="fas fa-arrow-left"></i></button>
-            <h2 class="text-xl font-bold text-[#1a2634]"><i class="fas fa-truck text-[#1e3a5f] mr-2"></i>Supplier</h2>
-            <span class="ml-auto text-sm text-[#6b7a8a] bg-white px-3 py-1 rounded-full border border-[#eef2f6] no-print" id="supplier-count">0 kontak</span>
+            <button class="back-btn no-print" data-back="view-dashboard">←</button>
+            <h2 class="text-xl font-bold text-gray-800">🚚 Supplier</h2>
+            <span class="ml-auto text-sm text-gray-500 bg-white px-3 py-1 rounded-full border no-print" id="supplier-count">0 kontak</span>
         </div>
         <div class="info-box no-print">
-            <div class="info-title"><i class="fas fa-truck mr-1"></i>Daftar Supplier untuk apa?</div>
+            <div class="info-title">🚚 Daftar Supplier untuk apa?</div>
             <div class="info-desc">Simpan kontak agen, sales, atau grosir langganan biar gampang kalau mau kulakan lagi. Tidak perlu cari di HP.</div>
             <div class="info-step"><b>Cara pakai:</b> Isi Nama Supplier, No HP, dan keterangan (misal: grosir sembako) → Tambah.</div>
         </div>
@@ -1013,20 +774,20 @@
                 <input type="text" id="supplier-telp" placeholder="Telepon" />
                 <input type="text" id="supplier-ket" placeholder="Keterangan (opsional)" class="col-span-2" />
             </div>
-            <button id="btn-tambah-supplier">+ Tambah Supplier</button>
+            <button id="btn-tambah-supplier">➕ Tambah Supplier</button>
         </div>
-        <div id="supplier-list" class="bg-white rounded-2xl p-3 border border-[#eef2f6] space-y-1"></div>
+        <div id="supplier-list" class="bg-white rounded-2xl p-3 border space-y-1"></div>
     </div>
 
     <!-- ==================== VIEW HUTANG SUPPLIER ==================== -->
     <div id="view-hutang" class="view-container">
         <div class="flex items-center gap-3 mb-5">
-            <button class="back-btn no-print" data-back="view-dashboard"><i class="fas fa-arrow-left"></i></button>
-            <h2 class="text-xl font-bold text-[#1a2634]"><i class="fas fa-hand-holding-usd text-[#b45309] mr-2"></i>Hutang Supplier</h2>
-            <span class="ml-auto text-sm text-[#b91c1c] bg-[#fde8e8] px-3 py-1 rounded-full border border-[#f5cdcd] no-print" id="hutang-count">Rp 0</span>
+            <button class="back-btn no-print" data-back="view-dashboard">←</button>
+            <h2 class="text-xl font-bold text-gray-800">🤝 Hutang Supplier</h2>
+            <span class="ml-auto text-sm text-red-600 bg-red-50 px-3 py-1 rounded-full border border-red-200 no-print" id="hutang-count">Rp 0</span>
         </div>
         <div class="info-box no-print">
-            <div class="info-title"><i class="fas fa-hand-holding-usd mr-1"></i>Hutang Supplier untuk apa?</div>
+            <div class="info-title">🤝 Hutang Supplier untuk apa?</div>
             <div class="info-desc">Catat utang ke distributor atau agen. Berisi nama supplier, jumlah utang, tanggal jatuh tempo, dan status lunas/belum.</div>
             <div class="info-step"><b>Cara pakai:</b> Isi nama supplier, jumlah, jatuh tempo → Simpan. Setelah lunas, klik ikon centang untuk tandai lunas.</div>
         </div>
@@ -1036,45 +797,41 @@
                 <input type="number" id="hutang-jumlah" placeholder="Jumlah (Rp)" />
                 <input type="date" id="hutang-jatuh-tempo" />
             </div>
-            <button id="btn-tambah-hutang">+ Tambah Hutang</button>
+            <button id="btn-tambah-hutang">➕ Tambah Hutang</button>
         </div>
-        <div id="hutang-list" class="bg-white rounded-2xl p-3 border border-[#eef2f6] space-y-1"></div>
+        <div id="hutang-list" class="bg-white rounded-2xl p-3 border space-y-1"></div>
     </div>
 
     <!-- ==================== VIEW LAPORAN ==================== -->
     <div id="view-laporan" class="view-container">
         <div class="flex items-center gap-3 mb-5">
-            <button class="back-btn no-print" data-back="view-dashboard"><i class="fas fa-arrow-left"></i></button>
-            <h2 class="text-xl font-bold text-[#1a2634]"><i class="fas fa-chart-pie text-[#0f6e4a] mr-2"></i>Laporan & Export</h2>
-            <span class="ml-auto text-sm text-[#0f6e4a] bg-[#e3f5ec] px-3 py-1 rounded-full border border-[#b8e0cd] no-print" id="laba-badge">Rp 0</span>
+            <button class="back-btn no-print" data-back="view-dashboard">←</button>
+            <h2 class="text-xl font-bold text-gray-800">📊 Laporan & Export</h2>
+            <span class="ml-auto text-sm text-green-600 bg-green-50 px-3 py-1 rounded-full border border-green-200 no-print" id="laba-badge">Rp 0</span>
         </div>
         <div class="info-box no-print">
-            <div class="info-title"><i class="fas fa-chart-pie mr-1"></i>Laporan untuk apa?</div>
+            <div class="info-title">📊 Laporan untuk apa?</div>
             <div class="info-desc">Rekap otomatis dari transaksi harian. Laba dihitung dari (Harga Jual - Harga Beli) × Qty. Bisa export ke Excel atau PDF.</div>
             <div class="info-step"><b>Export:</b> Klik tombol di bawah untuk unduh CSV (Excel) atau cetak sebagai PDF.</div>
         </div>
-        <div class="bg-white rounded-2xl p-5 border border-[#eef2f6] space-y-3" id="laporan-detail">
-            <div class="flex justify-between"><span class="text-[#6b7a8a]">Total Penjualan Hari Ini</span><span class="font-bold" id="lbl-penjualan">Rp 0</span></div>
-            <div class="flex justify-between"><span class="text-[#6b7a8a]">Total Laba Hari Ini</span><span class="font-bold text-[#0f6e4a]" id="lbl-laba-harian">Rp 0</span></div>
-            <div class="flex justify-between"><span class="text-[#6b7a8a]">Total Kasbon Belum Lunas</span><span class="font-bold" id="lbl-kasbon">Rp 0</span></div>
-            <div class="flex justify-between"><span class="text-[#6b7a8a]">Total Pengeluaran Hari Ini</span><span class="font-bold text-[#b91c1c]" id="lbl-pengeluaran">Rp 0</span></div>
-            <div class="flex justify-between"><span class="text-[#6b7a8a]">Saldo Akhir</span><span class="font-bold" id="lbl-saldo">Rp 0</span></div>
+        <div class="bg-white rounded-2xl p-5 border space-y-3" id="laporan-detail">
+            <div class="flex justify-between"><span class="text-gray-500">Total Penjualan Hari Ini</span><span class="font-bold" id="lbl-penjualan">Rp 0</span></div>
+            <div class="flex justify-between"><span class="text-gray-500">Total Laba Hari Ini</span><span class="font-bold text-green-600" id="lbl-laba-harian">Rp 0</span></div>
+            <div class="flex justify-between"><span class="text-gray-500">Total Kasbon Belum Lunas</span><span class="font-bold" id="lbl-kasbon">Rp 0</span></div>
+            <div class="flex justify-between"><span class="text-gray-500">Total Pengeluaran Hari Ini</span><span class="font-bold text-red-600" id="lbl-pengeluaran">Rp 0</span></div>
+            <div class="flex justify-between"><span class="text-gray-500">Saldo Akhir</span><span class="font-bold" id="lbl-saldo">Rp 0</span></div>
         </div>
-        <div class="bg-white rounded-2xl p-5 border border-[#eef2f6] mt-4" id="laporan-detail-produk">
-            <h4 class="font-semibold text-[#1a2634] text-sm mb-3"><i class="fas fa-box mr-2 text-[#0f6e4a]"></i>Detail Laba per Produk</h4>
+        <div class="bg-white rounded-2xl p-5 border mt-4" id="laporan-detail-produk">
+            <h4 class="font-semibold text-gray-800 text-sm mb-3">📦 Detail Laba per Produk</h4>
             <div id="detail-produk-list" class="space-y-2">
-                <p class="text-xs text-[#6b7a8a] text-center">Belum ada transaksi hari ini.</p>
+                <p class="text-xs text-gray-500 text-center">Belum ada transaksi hari ini.</p>
             </div>
         </div>
         <div class="grid grid-cols-2 gap-3 mt-4 no-print">
-            <button id="btn-export-excel" class="bg-[#1e3a5f] text-white font-bold py-3 rounded-xl btn-tap">
-                <i class="fas fa-file-excel mr-1"></i> Export Excel
-            </button>
-            <button id="btn-export-pdf" class="bg-[#b45309] text-white font-bold py-3 rounded-xl btn-tap">
-                <i class="fas fa-file-pdf mr-1"></i> Export PDF
-            </button>
+            <button id="btn-export-excel" class="bg-blue-600 text-white font-bold py-3 rounded-xl btn-tap">📊 Export Excel</button>
+            <button id="btn-export-pdf" class="bg-orange-500 text-white font-bold py-3 rounded-xl btn-tap">📄 Export PDF</button>
         </div>
-        <p class="text-[10px] text-[#6b7a8a] text-center mt-2 no-print">*Export Excel dalam format HTML Table (.xls) yang bisa dibuka di Excel/Google Sheets.</p>
+        <p class="text-[10px] text-gray-500 text-center mt-2 no-print">*Export Excel dalam format HTML Table (.xls) yang bisa dibuka di Excel/Google Sheets.</p>
         <div class="print-only" id="print-area">
             <div class="print-header">
                 <h1 id="print-nama-toko">Warung Berkah</h1>
@@ -1101,56 +858,45 @@
     <!-- ==================== VIEW KADALUARSA ==================== -->
     <div id="view-kadaluarsa" class="view-container">
         <div class="flex items-center gap-3 mb-5">
-            <button class="back-btn no-print" data-back="view-dashboard"><i class="fas fa-arrow-left"></i></button>
-            <h2 class="text-xl font-bold text-[#1a2634]"><i class="fas fa-calendar-times text-[#b45309] mr-2"></i>Kadaluarsa</h2>
-            <span class="ml-auto text-sm text-[#c4531a] bg-orange-light px-3 py-1 rounded-full border border-[#fddbc2] no-print" id="badge-kadaluarsa2">0 item</span>
+            <button class="back-btn no-print" data-back="view-dashboard">←</button>
+            <h2 class="text-xl font-bold text-gray-800">📅 Kadaluarsa</h2>
+            <span class="ml-auto text-sm text-orange-500 bg-orange-100 px-3 py-1 rounded-full border border-orange-200 no-print" id="badge-kadaluarsa2">0 item</span>
         </div>
         <div class="info-box no-print">
-            <div class="info-title"><i class="fas fa-calendar-times mr-1"></i>Barang Kadaluarsa untuk apa?</div>
+            <div class="info-title">📅 Barang Kadaluarsa untuk apa?</div>
             <div class="info-desc">Sistem otomatis mengecek tanggal expired dari menu Stok. Kalau sudah lewat hari ini, akan muncul di sini agar tidak terjual ke pembeli.</div>
             <div class="info-step"><b>Cara pakai:</b> Otomatis. Cukup isi tanggal Expired saat tambah produk di menu Stok.</div>
         </div>
-        <div class="bg-white rounded-2xl p-4 border border-[#eef2f6] space-y-2" id="kadaluarsa-list"></div>
+        <div class="bg-white rounded-2xl p-4 border space-y-2" id="kadaluarsa-list"></div>
     </div>
 
     <!-- ==================== VIEW TITIPAN ==================== -->
     <div id="view-titipan" class="view-container">
         <div class="flex items-center gap-3 mb-5">
-            <button class="back-btn no-print" data-back="view-dashboard"><i class="fas fa-arrow-left"></i></button>
-            <h2 class="text-xl font-bold text-[#1a2634]"><i class="fas fa-handshake text-[#1e3a5f] mr-2"></i>Titipan Barang</h2>
-            <span class="ml-auto text-sm text-[#0f6e4a] bg-[#e3f5ec] px-3 py-1 rounded-full border border-[#b8e0cd] no-print" id="titipan-count">0 titipan</span>
+            <button class="back-btn no-print" data-back="view-dashboard">←</button>
+            <h2 class="text-xl font-bold text-gray-800">🤲 Titipan Barang</h2>
+            <span class="ml-auto text-sm text-green-600 bg-green-50 px-3 py-1 rounded-full border border-green-200 no-print" id="titipan-count">0 titipan</span>
         </div>
-
         <div class="info-box no-print">
-            <div class="info-title"><i class="fas fa-handshake mr-1"></i>Titipan & Setoran</div>
+            <div class="info-title">🤲 Titipan & Setoran</div>
             <div class="info-desc">Kelola barang titipan (konsinyasi) dan hitung setoran otomatis. Cukup isi stok awal, stok akhir, dan jumlah rusak. Pendapatan, keuntungan (komisi), dan setoran langsung muncul.</div>
             <div class="info-step"><b>Cara pakai:</b> Tambah item (nama, harga jual, komisi per unit) → isi stok awal/akhir/rusak → hasil otomatis.</div>
         </div>
-
-        <!-- Form tambah item titipan -->
         <div class="form-card no-print">
             <div class="grid-2">
                 <input type="text" id="titipan-nama-item" placeholder="Nama barang (contoh: Voucher 5.000)" />
                 <input type="number" id="titipan-harga-jual" placeholder="Harga jual per unit" />
                 <input type="number" id="titipan-komisi" placeholder="Komisi per unit" />
             </div>
-            <button id="btn-tambah-item-titipan">+ Tambah Item Titipan</button>
+            <button id="btn-tambah-item-titipan">➕ Tambah Item Titipan</button>
         </div>
-
-        <!-- Daftar item titipan dengan input stok -->
         <div id="titipan-item-list" class="space-y-2"></div>
-
-        <!-- Reset -->
         <button class="btn-reset-titipan no-print" id="resetTitipanBtn">⟳ Reset Semua Data</button>
-
-        <!-- Statistik -->
         <div class="titipan-stats" id="titipanStats">
             <div class="titipan-stat-card"><div class="titipan-stat-label">Pendapatan</div><div class="titipan-stat-value" id="titipanIncome">Rp 0</div></div>
             <div class="titipan-stat-card"><div class="titipan-stat-label">Keuntungan (Komisi)</div><div class="titipan-stat-value" id="titipanProfit">Rp 0</div></div>
             <div class="titipan-stat-card"><div class="titipan-stat-label">Setoran</div><div class="titipan-stat-value" id="titipanSetoran">Rp 0</div></div>
         </div>
-
-        <!-- Tabel detail -->
         <div class="table-wrapper-titipan">
             <table>
                 <thead><tr><th>Item</th><th>Terjual</th><th>Rusak</th><th>Pendapatan</th><th>Komisi</th><th>Setoran</th></tr></thead>
@@ -1159,19 +905,18 @@
                 </tbody>
             </table>
         </div>
-
         <div class="titipan-auto-save no-print">✅ Data tersimpan otomatis di browser Anda</div>
     </div>
 
     <!-- ==================== VIEW PROMOSI ==================== -->
     <div id="view-promosi" class="view-container">
         <div class="flex items-center gap-3 mb-5">
-            <button class="back-btn no-print" data-back="view-dashboard"><i class="fas fa-arrow-left"></i></button>
-            <h2 class="text-xl font-bold text-[#1a2634]"><i class="fas fa-tags text-[#b45309] mr-2"></i>Promosi & Diskon</h2>
-            <span class="ml-auto text-sm text-[#6b7a8a] bg-white px-3 py-1 rounded-full border border-[#eef2f6] no-print" id="promo-count">0 promo</span>
+            <button class="back-btn no-print" data-back="view-dashboard">←</button>
+            <h2 class="text-xl font-bold text-gray-800">🏷️ Promosi & Diskon</h2>
+            <span class="ml-auto text-sm text-gray-500 bg-white px-3 py-1 rounded-full border no-print" id="promo-count">0 promo</span>
         </div>
         <div class="info-box no-print">
-            <div class="info-title"><i class="fas fa-tags mr-1"></i>Promosi & Diskon untuk apa?</div>
+            <div class="info-title">🏷️ Promosi & Diskon untuk apa?</div>
             <div class="info-desc">Buat daftar promo biar pembeli tertarik, misal Beli 2 Gratis 1 atau Diskon 10%. Bisa dilihat sebelum transaksi di kasir.</div>
             <div class="info-step"><b>Cara pakai:</b> Tulis Judul Promo, Deskripsi produknya, dan Syarat minimal beli → Tambah Promo.</div>
         </div>
@@ -1179,40 +924,33 @@
             <input type="text" id="promo-judul" placeholder="Judul promo" />
             <input type="text" id="promo-deskripsi" placeholder="Deskripsi" />
             <input type="text" id="promo-syarat" placeholder="Syarat (opsional)" />
-            <button id="btn-tambah-promo">+ Tambah Promo</button>
+            <button id="btn-tambah-promo">➕ Tambah Promo</button>
         </div>
-        <div id="promo-list" class="bg-white rounded-2xl p-3 border border-[#eef2f6] space-y-1"></div>
+        <div id="promo-list" class="bg-white rounded-2xl p-3 border space-y-1"></div>
     </div>
 
     <!-- ==================== VIEW BUKU PELANGGAN ==================== -->
     <div id="view-pelanggan" class="view-container">
         <div class="flex items-center gap-3 mb-5">
-            <button class="back-btn no-print" data-back="view-dashboard"><i class="fas fa-arrow-left"></i></button>
-            <h2 class="text-xl font-bold text-[#1a2634]"><i class="fas fa-address-book text-[#1e3a5f] mr-2"></i>Buku Pelanggan</h2>
-            <span class="ml-auto text-sm text-[#0f6e4a] bg-[#e3f5ec] px-3 py-1 rounded-full border border-[#b8e0cd] no-print" id="pelanggan-count">0 pelanggan</span>
+            <button class="back-btn no-print" data-back="view-dashboard">←</button>
+            <h2 class="text-xl font-bold text-gray-800">👥 Buku Pelanggan</h2>
+            <span class="ml-auto text-sm text-green-600 bg-green-50 px-3 py-1 rounded-full border border-green-200 no-print" id="pelanggan-count">0 pelanggan</span>
         </div>
-
         <div class="info-box no-print">
-            <div class="info-title"><i class="fas fa-address-book mr-1"></i>Buku Pelanggan untuk apa?</div>
+            <div class="info-title">👥 Buku Pelanggan untuk apa?</div>
             <div class="info-desc">Simpan data pelanggan tetap (nama dan nomor HP/WA) agar mudah dihubungi. Bisa dicari dan nomor bisa langsung disalin.</div>
             <div class="info-step"><b>Cara pakai:</b> Isi Nama dan No HP → Simpan. Klik ikon salin untuk copy nomor.</div>
         </div>
-
-        <!-- SEARCH PELANGGAN -->
-        <div id="search-pelanggan-container" class="mb-3" style="display:none;">
-            <input type="text" id="search-pelanggan" placeholder="🔍 Cari nama atau nomor..." class="w-full p-3 rounded-xl border border-[#dce3ec] bg-white dark:bg-[#2d2d44] dark:border-[#3d3d5c] dark:text-[#e2e8f0] dark:placeholder-[#6b7a8a]" />
+        <div id="search-pelanggan-container" class="mb-3 hidden">
+            <input type="text" id="search-pelanggan" placeholder="🔍 Cari nama atau nomor..." class="w-full p-3 rounded-xl border border-gray-200" />
         </div>
-
-        <!-- DAFTAR PELANGGAN -->
-        <div id="pelanggan-list" class="bg-white rounded-2xl p-3 border border-[#eef2f6] mb-4" style="max-height: 400px; overflow-y: auto;"></div>
-
-        <!-- FORM TAMBAH PELANGGAN (STICKY) -->
-        <div class="sticky-footer no-print" style="margin-top: 0;">
-            <h4 class="font-semibold text-[#1a2634] text-sm mb-2"><i class="fas fa-plus-circle mr-1"></i>Tambah Pelanggan</h4>
-            <div class="input-group" style="margin-top: 0;">
-                <input type="text" id="pelanggan-nama" placeholder="Nama pelanggan" class="flex-1 min-w-[120px] p-2.5 rounded-xl border border-[#dce3ec] text-sm dark:bg-[#2d2d44] dark:border-[#3d3d5c] dark:text-[#e2e8f0]" />
-                <input type="text" id="pelanggan-nomor" placeholder="No. HP/WA" class="flex-1 min-w-[120px] p-2.5 rounded-xl border border-[#dce3ec] text-sm dark:bg-[#2d2d44] dark:border-[#3d3d5c] dark:text-[#e2e8f0]" />
-                <button id="btn-tambah-pelanggan" class="bg-[#1e3a5f] text-white font-bold py-2.5 px-4 rounded-xl text-sm whitespace-nowrap"><i class="fas fa-save mr-1"></i> Simpan</button>
+        <div id="pelanggan-list" class="bg-white rounded-2xl p-3 border mb-4" style="max-height:400px; overflow-y:auto;"></div>
+        <div class="sticky-footer no-print" style="margin-top:0;">
+            <h4 class="font-semibold text-gray-800 text-sm mb-2">➕ Tambah Pelanggan</h4>
+            <div class="input-group" style="margin-top:0;">
+                <input type="text" id="pelanggan-nama" placeholder="Nama pelanggan" class="flex-1 min-w-[120px] p-2.5 rounded-xl border border-gray-200 text-sm" />
+                <input type="text" id="pelanggan-nomor" placeholder="No. HP/WA" class="flex-1 min-w-[120px] p-2.5 rounded-xl border border-gray-200 text-sm" />
+                <button id="btn-tambah-pelanggan" class="bg-blue-600 text-white font-bold py-2.5 px-4 rounded-xl text-sm whitespace-nowrap">💾 Simpan</button>
             </div>
         </div>
     </div>
@@ -1220,32 +958,30 @@
     <!-- ==================== VIEW PROFIL WARUNG ==================== -->
     <div id="view-profil" class="view-container">
         <div class="flex items-center gap-3 mb-5">
-            <button class="back-btn no-print" data-back="view-dashboard"><i class="fas fa-arrow-left"></i></button>
-            <h2 class="text-xl font-bold text-[#1a2634]"><i class="fas fa-store text-[#1e3a5f] mr-2"></i>Profil Warung</h2>
-            <span class="ml-auto text-sm text-[#6b7a8a] bg-white px-3 py-1 rounded-full border border-[#eef2f6] no-print"><i class="fas fa-qrcode mr-1"></i> QRIS</span>
+            <button class="back-btn no-print" data-back="view-dashboard">←</button>
+            <h2 class="text-xl font-bold text-gray-800">🏪 Profil Warung</h2>
+            <span class="ml-auto text-sm text-gray-500 bg-white px-3 py-1 rounded-full border no-print">📱 QRIS</span>
         </div>
         <div class="info-box no-print">
-            <div class="info-title"><i class="fas fa-store mr-1"></i>Profil Warung untuk apa?</div>
+            <div class="info-title">🏪 Profil Warung untuk apa?</div>
             <div class="info-desc">Untuk menampilkan alamat warung dan QRIS pembayaran di dashboard. QRIS akan otomatis jadi QR Code yang bisa di-scan pembeli.</div>
             <div class="info-step"><b>Cara pakai:</b> Isi Alamat lengkap dan kode QRIS / No HP DANA/OVO/Gopay → Simpan Profil.</div>
         </div>
         <div class="form-card no-print">
             <input type="text" id="set-alamat" placeholder="Alamat" />
             <input type="text" id="set-qris" placeholder="QRIS (nomor / link / teks)" />
-            <button id="btn-simpan-profil">Simpan Profil</button>
+            <button id="btn-simpan-profil">💾 Simpan Profil</button>
         </div>
-        <div class="bg-white rounded-2xl p-5 border border-[#eef2f6] space-y-4">
-            <div><span class="text-[#6b7a8a] text-sm">Alamat</span><div class="font-medium" id="tampil-alamat">Belum diisi</div></div>
+        <div class="bg-white rounded-2xl p-5 border space-y-4">
+            <div><span class="text-gray-500 text-sm">Alamat</span><div class="font-medium" id="tampil-alamat">Belum diisi</div></div>
             <div>
-                <span class="text-[#6b7a8a] text-sm">QRIS</span>
-                <div class="bg-[#f8faff] p-4 rounded-xl border border-[#eef2f6] text-center mt-2" id="qris-container">
-                    <i class="fas fa-qrcode text-4xl text-[#1e3a5f]"></i>
-                    <p class="text-xs text-[#6b7a8a] mt-2">Belum ada QRIS, masukkan teks di Profil Warung</p>
+                <span class="text-gray-500 text-sm">QRIS</span>
+                <div class="bg-gray-100 p-4 rounded-xl border text-center mt-2" id="qris-container">
+                    <div class="text-4xl text-blue-600">📱</div>
+                    <p class="text-xs text-gray-500 mt-2">Belum ada QRIS, masukkan teks di Profil Warung</p>
                 </div>
                 <div class="mt-3 text-center no-print">
-                    <button id="btn-download-qris" class="bg-[#1e3a5f] text-white font-bold py-2 px-6 rounded-xl btn-tap">
-                        <i class="fas fa-download mr-1"></i> Download QRIS
-                    </button>
+                    <button id="btn-download-qris" class="bg-blue-600 text-white font-bold py-2 px-6 rounded-xl btn-tap">⬇️ Download QRIS</button>
                 </div>
             </div>
         </div>
@@ -1286,7 +1022,7 @@
             target: 'warungku_target'
         };
 
-        // ===== DATA DEFAULT =====
+        // ===== DATA DEFAULT (semua kosong) =====
         const defaultProduk = [];
         const defaultKasbon = [];
         const defaultTransaksi = [];
@@ -1515,12 +1251,12 @@
                     `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(qrisText)}`;
                 qrisContainer.innerHTML = `
                     <img src="${qrUrl}" alt="QRIS" class="qris-img" id="qris-image" crossorigin="anonymous" />
-                    <p class="text-xs text-[#6b7a8a] mt-2">${qrisText}</p>
+                    <p class="text-xs text-gray-500 mt-2">${qrisText}</p>
                 `;
             } else {
                 qrisContainer.innerHTML = `
-                    <i class="fas fa-qrcode text-4xl text-[#1e3a5f]"></i>
-                    <p class="text-xs text-[#6b7a8a] mt-2">Belum ada QRIS, masukkan teks di Profil Warung</p>
+                    <div class="text-4xl text-blue-600">📱</div>
+                    <p class="text-xs text-gray-500 mt-2">Belum ada QRIS, masukkan teks di Profil Warung</p>
                 `;
             }
 
@@ -1574,17 +1310,17 @@
                 }
             });
             if (allItems.length === 0) {
-                detailContainer.innerHTML = '<p class="text-xs text-[#6b7a8a] text-center">Belum ada transaksi hari ini.</p>';
+                detailContainer.innerHTML = '<p class="text-xs text-gray-500 text-center">Belum ada transaksi hari ini.</p>';
             } else {
                 let html = '';
                 allItems.forEach(item => {
                     html += `
-                        <div class="flex justify-between items-center py-1 border-b border-[#f0f2f5] last:border-0 text-sm">
-                            <span>${item.nama} <span class="text-xs text-[#6b7a8a]">x${item.qty}</span></span>
+                        <div class="flex justify-between items-center py-1 border-b border-gray-200 last:border-0 text-sm">
+                            <span>${item.nama} <span class="text-xs text-gray-500">x${item.qty}</span></span>
                             <div class="flex gap-4">
-                                <span class="text-xs text-[#6b7a8a]">Jual ${rupiah(item.harga_jual)}</span>
-                                <span class="text-xs text-[#6b7a8a]">Beli ${rupiah(item.harga_beli)}</span>
-                                <span class="font-bold text-[#0f6e4a]">${rupiah(item.laba)}</span>
+                                <span class="text-xs text-gray-500">Jual ${rupiah(item.harga_jual)}</span>
+                                <span class="text-xs text-gray-500">Beli ${rupiah(item.harga_beli)}</span>
+                                <span class="font-bold text-green-600">${rupiah(item.laba)}</span>
                             </div>
                         </div>
                     `;
@@ -1593,60 +1329,22 @@
             }
         }
 
-        // ===== RENDER FUNGSI =====
-
-        // RENDER TRANSAKSI
-        function renderTransaksi() {
-            const container = document.getElementById('transaksi-list');
-            if (!container) return;
-            if (transaksi.length === 0) {
-                container.innerHTML = '<p class="text-center text-[#6b7a8a] py-3">Belum ada transaksi.</p>';
-                return;
-            }
-            let html = '';
-            const sorted = [...transaksi].sort((a, b) => new Date(b.tgl) - new Date(a.tgl));
-            sorted.forEach(t => {
-                const isPlus = t.jenis === 'pemasukan';
-                const label = t.deskripsi || (t.jenis === 'pemasukan' ? 'Penjualan' : 'Pengeluaran');
-                let detailItems = '';
-                if (t.items && t.items.length > 0) {
-                    detailItems = t.items.map(it => `${it.nama} x${it.qty}`).join(', ');
-                }
-                html += `
-                    <div class="transaksi-item ${t.jenis}">
-                        <div class="info">
-                            <div class="deskripsi">${label}</div>
-                            <div class="tanggal">${t.tgl}</div>
-                            ${detailItems ? `<div class="detail-items">${detailItems}</div>` : ''}
-                        </div>
-                        <div class="jumlah ${isPlus ? 'plus' : 'minus'}">${isPlus ? '+' : '-'} ${rupiah(t.total)}</div>
-                    </div>
-                `;
-            });
-            container.innerHTML = html;
-        }
-
-        // RENDER KASIR
+        // ===== RENDER FUNGSI LENGKAP =====
         function renderKasir() {
             const container = document.getElementById('product-list');
             if (!container) return;
-            const searchInput = document.getElementById('search-produk');
-            const filter = searchInput ? searchInput.value.toLowerCase().trim() : '';
-            let filtered = filter ? produk.filter(p => p.nama.toLowerCase().includes(filter)) : produk;
-            if (filtered.length === 0) {
-                container.innerHTML = filter === '' ?
-                    '<p class="text-center text-[#6b7a8a] py-4">Belum ada produk. Tambahkan di menu Stok.</p>' :
-                    '<p class="text-center text-[#6b7a8a] py-4">Tidak ada produk yang cocok.</p>';
+            if (produk.length === 0) {
+                container.innerHTML = '<p class="text-center text-gray-500 py-4">Belum ada produk. Tambahkan di menu Stok.</p>';
                 return;
             }
             let html = '';
-            filtered.forEach(p => {
+            produk.forEach(p => {
                 const qty = cart[p.id] || 0;
                 html += `
                     <div class="product-item" data-id="${p.id}">
                         <div>
-                            <div class="font-medium text-[#1a2634] text-sm">${p.nama}</div>
-                            <div class="text-xs text-[#6b7a8a]">${rupiah(p.harga)} | Stok: ${p.stok}</div>
+                            <div class="font-medium text-gray-800 text-sm">${p.nama}</div>
+                            <div class="text-xs text-gray-500">${rupiah(p.harga)} | Stok: ${p.stok}</div>
                         </div>
                         <div class="flex items-center gap-1">
                             <button class="qty-btn btn-dec" data-id="${p.id}">−</button>
@@ -1700,12 +1398,11 @@
             document.getElementById('summary-penjualan').textContent = rupiah(total);
         }
 
-        // RENDER STOK
         function renderStok() {
             const container = document.getElementById('stok-list');
             if (!container) return;
             if (produk.length === 0) {
-                container.innerHTML = '<p class="text-center text-[#6b7a8a] py-4">Belum ada produk.</p>';
+                container.innerHTML = '<p class="text-center text-gray-500 py-4">Belum ada produk.</p>';
                 return;
             }
             let html = '';
@@ -1715,21 +1412,22 @@
                     <div class="stok-item" style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:white;border-radius:10px;border:1px solid #eef2f6;margin-bottom:6px;flex-wrap:wrap;gap:4px;">
                         <div>
                             <span class="font-medium text-sm">${p.nama}</span>
-                            <span class="text-xs text-[#6b7a8a] ml-2">Jual: ${rupiah(p.harga)}</span>
-                            <span class="text-xs text-[#6b7a8a] ml-2">Beli: ${rupiah(p.harga_beli || 0)}</span>
-                            <span class="text-xs ${isMenipis ? 'text-[#b91c1c]' : 'text-[#0f6e4a]'} ml-2 font-bold">Stok: ${p.stok}</span>
-                            ${p.expired ? `<span class="text-xs text-[#6b7a8a] ml-2">Exp: ${p.expired}</span>` : ''}
+                            <span class="text-xs text-gray-500 ml-2">Jual: ${rupiah(p.harga)}</span>
+                            <span class="text-xs text-gray-500 ml-2">Beli: ${rupiah(p.harga_beli || 0)}</span>
+                            <span class="text-xs ${isMenipis ? 'text-red-600' : 'text-green-600'} ml-2 font-bold">Stok: ${p.stok}</span>
+                            ${p.expired ? `<span class="text-xs text-gray-500 ml-2">Exp: ${p.expired}</span>` : ''}
                         </div>
                         <div class="list-item-actions">
-                            <button class="stok-dec" data-id="${p.id}"><i class="fas fa-minus"></i></button>
-                            <button class="stok-inc" data-id="${p.id}"><i class="fas fa-plus"></i></button>
-                            <button class="edit" data-id="${p.id}" title="Edit"><i class="fas fa-pen"></i></button>
-                            <button class="del" data-id="${p.id}" title="Hapus"><i class="fas fa-trash"></i></button>
+                            <button class="stok-dec" data-id="${p.id}">−</button>
+                            <button class="stok-inc" data-id="${p.id}">+</button>
+                            <button class="edit" data-id="${p.id}" title="Edit">✏️</button>
+                            <button class="del" data-id="${p.id}" title="Hapus">🗑️</button>
                         </div>
                     </div>
                 `;
             });
             container.innerHTML = html;
+
             container.querySelectorAll('.stok-inc').forEach(btn => {
                 btn.addEventListener('click', function() {
                     const id = parseInt(this.dataset.id);
@@ -1772,7 +1470,6 @@
             });
         }
 
-        // RENDER KASBON
         function renderKasbon() {
             const container = document.getElementById('kasbon-list');
             if (!container) return;
@@ -1796,8 +1493,8 @@
 
             if (filtered.length === 0) {
                 container.innerHTML = filter === '' ?
-                    '<p class="text-center text-[#6b7a8a] py-3">Belum ada kasbon.</p>' :
-                    '<p class="text-center text-[#6b7a8a] py-3">Tidak ada data yang cocok dengan pencarian.</p>';
+                    '<p class="text-center text-gray-500 py-3">Belum ada kasbon.</p>' :
+                    '<p class="text-center text-gray-500 py-3">Tidak ada data yang cocok.</p>';
                 return;
             }
 
@@ -1806,9 +1503,7 @@
                 const nomorInfo = item.nomor ? `
                     <div class="nomor flex items-center gap-1">
                         📱 ${item.nomor}
-                        <button class="copy-btn" data-nomor="${item.nomor}" title="Salin nomor">
-                            <i class="fas fa-copy"></i>
-                        </button>
+                        <button class="copy-btn" data-nomor="${item.nomor}" title="Salin nomor">📋</button>
                     </div>
                 ` : '';
                 html += `
@@ -1820,7 +1515,7 @@
                         </div>
                         <div class="list-item-actions">
                             <span class="jumlah mr-2">${rupiah(item.jumlah)}</span>
-                            <button class="del-kasbon" data-id="${item.id}"><i class="fas fa-trash"></i></button>
+                            <button class="del-kasbon" data-id="${item.id}">🗑️</button>
                         </div>
                     </div>
                 `;
@@ -1834,12 +1529,8 @@
                     if (!nomor) return;
                     if (navigator.clipboard && navigator.clipboard.writeText) {
                         navigator.clipboard.writeText(nomor).then(() => {
-                            this.classList.add('copied');
-                            this.innerHTML = '<i class="fas fa-check"></i>';
-                            setTimeout(() => {
-                                this.classList.remove('copied');
-                                this.innerHTML = '<i class="fas fa-copy"></i>';
-                            }, 1500);
+                            this.textContent = '✅';
+                            setTimeout(() => { this.textContent = '📋'; }, 1500);
                         }).catch(() => {
                             fallbackCopy(nomor, this);
                         });
@@ -1848,7 +1539,6 @@
                     }
                 });
             });
-
             container.querySelectorAll('.del-kasbon').forEach(btn => {
                 btn.addEventListener('click', async function() {
                     const id = parseInt(this.dataset.id);
@@ -1863,33 +1553,41 @@
             });
         }
 
-        function fallbackCopy(text, btn) {
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                document.execCommand('copy');
-                btn.classList.add('copied');
-                btn.innerHTML = '<i class="fas fa-check"></i>';
-                setTimeout(() => {
-                    btn.classList.remove('copied');
-                    btn.innerHTML = '<i class="fas fa-copy"></i>';
-                }, 1500);
-            } catch (err) {
-                alert('Gagal menyalin: ' + text);
+        function renderTransaksi() {
+            const container = document.getElementById('transaksi-list');
+            if (!container) return;
+            if (transaksi.length === 0) {
+                container.innerHTML = '<p class="text-center text-gray-500 py-3">Belum ada transaksi.</p>';
+                return;
             }
-            document.body.removeChild(textarea);
+            let html = '';
+            const sorted = [...transaksi].sort((a, b) => new Date(b.tgl) - new Date(a.tgl));
+            sorted.forEach(t => {
+                const isPlus = t.jenis === 'pemasukan';
+                const label = t.deskripsi || (t.jenis === 'pemasukan' ? 'Penjualan' : 'Pengeluaran');
+                let detailItems = '';
+                if (t.items && t.items.length > 0) {
+                    detailItems = t.items.map(it => `${it.nama} x${it.qty}`).join(', ');
+                }
+                html += `
+                    <div class="transaksi-item ${t.jenis}">
+                        <div class="info">
+                            <div class="deskripsi">${label}</div>
+                            <div class="tanggal">${t.tgl}</div>
+                            ${detailItems ? `<div class="detail-items">${detailItems}</div>` : ''}
+                        </div>
+                        <div class="jumlah ${isPlus ? 'plus' : 'minus'}">${isPlus ? '+' : '-'} ${rupiah(t.total)}</div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
         }
 
-        // RENDER SUPPLIER
         function renderSupplier() {
             const container = document.getElementById('supplier-list');
             if (!container) return;
             if (supplier.length === 0) {
-                container.innerHTML = '<p class="text-center text-[#6b7a8a] py-3">Belum ada supplier.</p>';
+                container.innerHTML = '<p class="text-center text-gray-500 py-3">Belum ada supplier.</p>';
                 return;
             }
             let html = '';
@@ -1901,8 +1599,8 @@
                             <div class="telp">${s.telp} ${s.ket ? '· ' + s.ket : ''}</div>
                         </div>
                         <div class="list-item-actions">
-                            <button class="edit-supplier" data-id="${s.id}"><i class="fas fa-pen"></i></button>
-                            <button class="del-supplier" data-id="${s.id}"><i class="fas fa-trash"></i></button>
+                            <button class="edit-supplier" data-id="${s.id}">✏️</button>
+                            <button class="del-supplier" data-id="${s.id}">🗑️</button>
                         </div>
                     </div>
                 `;
@@ -1938,19 +1636,18 @@
             });
         }
 
-        // RENDER HUTANG
         function renderHutang() {
             const container = document.getElementById('hutang-list');
             if (!container) return;
             if (hutang.length === 0) {
-                container.innerHTML = '<p class="text-center text-[#6b7a8a] py-3">Belum ada hutang supplier.</p>';
+                container.innerHTML = '<p class="text-center text-gray-500 py-3">Belum ada hutang supplier.</p>';
                 return;
             }
             let html = '';
             hutang.forEach(h => {
                 const status = h.lunas ?
-                    '<span class="text-xs text-[#0f6e4a] font-bold">✓ Lunas</span>' :
-                    '<span class="text-xs text-[#b91c1c] font-bold">Belum</span>';
+                    '<span class="text-xs text-green-600 font-bold">✓ Lunas</span>' :
+                    '<span class="text-xs text-red-600 font-bold">Belum</span>';
                 html += `
                     <div class="hutang-item">
                         <div>
@@ -1958,10 +1655,10 @@
                             <div class="tgl">Jatuh tempo: ${h.jatuh_tempo}</div>
                         </div>
                         <div class="list-item-actions">
-                            <span class="font-bold text-[#b91c1c] mr-2">${rupiah(h.jumlah)}</span>
+                            <span class="font-bold text-red-600 mr-2">${rupiah(h.jumlah)}</span>
                             ${status}
-                            ${!h.lunas ? `<button class="lunas-hutang" data-id="${h.id}" style="background:#e3f5ec;color:#0f6e4a;border:none;border-radius:30px;width:30px;height:30px;font-size:13px;cursor:pointer;"><i class="fas fa-check"></i></button>` : ''}
-                            <button class="del-hutang" data-id="${h.id}"><i class="fas fa-trash"></i></button>
+                            ${!h.lunas ? `<button class="lunas-hutang" data-id="${h.id}" style="background:#e3f5ec;color:#0f6e4a;border:none;border-radius:30px;width:30px;height:30px;font-size:13px;cursor:pointer;">✅</button>` : ''}
+                            <button class="del-hutang" data-id="${h.id}">🗑️</button>
                         </div>
                     </div>
                 `;
@@ -1994,33 +1691,31 @@
             });
         }
 
-        // RENDER KADALUARSA
         function renderKadaluarsa() {
             const container = document.getElementById('kadaluarsa-list');
             if (!container) return;
             const expired = getBarangKadaluarsa();
             if (expired.length === 0) {
-                container.innerHTML = '<p class="text-[#0f6e4a] text-center py-3">✅ Semua barang masih layak jual!</p>';
+                container.innerHTML = '<p class="text-green-600 text-center py-3">✅ Semua barang masih layak jual!</p>';
                 return;
             }
             let html = '';
             expired.forEach(p => {
                 html += `
-                    <div class="flex justify-between py-2 border-b border-[#f0f2f5] last:border-0">
+                    <div class="flex justify-between py-2 border-b border-gray-200 last:border-0">
                         <span>${p.nama}</span>
-                        <span class="text-[#b91c1c] text-sm">Expired sejak ${p.expired}</span>
+                        <span class="text-red-600 text-sm">Expired sejak ${p.expired}</span>
                     </div>
                 `;
             });
             container.innerHTML = html;
         }
 
-        // RENDER TITIPAN
         function renderTitipan() {
             const container = document.getElementById('titipan-item-list');
             if (!container) return;
             if (titipan.length === 0) {
-                container.innerHTML = '<p class="text-center text-[#6b7a8a] py-3">Belum ada item titipan. Tambahkan di atas.</p>';
+                container.innerHTML = '<p class="text-center text-gray-500 py-3">Belum ada item titipan. Tambahkan di atas.</p>';
                 return;
             }
 
@@ -2033,8 +1728,8 @@
                             <span class="nama-item">${item.nama}</span>
                             <span class="harga-info">Jual ${rupiah(item.harga_jual)} | Komisi ${rupiah(item.komisi)}</span>
                             <div class="list-item-actions">
-                                <button class="edit-item-titipan" data-id="${item.id}" title="Edit item"><i class="fas fa-pen"></i></button>
-                                <button class="del-item-titipan" data-id="${item.id}" title="Hapus item"><i class="fas fa-trash"></i></button>
+                                <button class="edit-item-titipan" data-id="${item.id}" title="Edit item">✏️</button>
+                                <button class="del-item-titipan" data-id="${item.id}" title="Hapus item">🗑️</button>
                             </div>
                         </div>
                         <div class="titipan-input-group">
@@ -2167,26 +1862,11 @@
             }
         }
 
-        function resetTitipan() {
-            showModal('Reset Titipan', 'Yakin ingin mereset semua data item dan stok?', 'Reset', 'Batal', true)
-                .then(ok => {
-                    if (ok) {
-                        titipan = [];
-                        titipanStok = {};
-                        setData(KEYS.titipan, titipan);
-                        setData(KEYS.titipanStok, titipanStok);
-                        renderTitipan();
-                        updateSummary();
-                    }
-                });
-        }
-
-        // RENDER PROMO
         function renderPromo() {
             const container = document.getElementById('promo-list');
             if (!container) return;
             if (promo.length === 0) {
-                container.innerHTML = '<p class="text-center text-[#6b7a8a] py-3">Belum ada promo.</p>';
+                container.innerHTML = '<p class="text-center text-gray-500 py-3">Belum ada promo.</p>';
                 return;
             }
             let html = '';
@@ -2195,12 +1875,12 @@
                     <div class="promo-item">
                         <div>
                             <span class="font-bold text-sm">${p.judul}</span>
-                            <span class="text-xs text-[#6b7a8a] ml-2">${p.deskripsi}</span>
-                            ${p.syarat ? `<span class="text-xs text-[#6b7a8a] ml-2">· ${p.syarat}</span>` : ''}
+                            <span class="text-xs text-gray-500 ml-2">${p.deskripsi}</span>
+                            ${p.syarat ? `<span class="text-xs text-gray-500 ml-2">· ${p.syarat}</span>` : ''}
                         </div>
                         <div class="list-item-actions">
-                            <button class="edit-promo" data-id="${p.id}"><i class="fas fa-pen"></i></button>
-                            <button class="del-promo" data-id="${p.id}"><i class="fas fa-trash"></i></button>
+                            <button class="edit-promo" data-id="${p.id}">✏️</button>
+                            <button class="del-promo" data-id="${p.id}">🗑️</button>
                         </div>
                     </div>
                 `;
@@ -2236,7 +1916,6 @@
             });
         }
 
-        // RENDER PELANGGAN
         function renderPelanggan() {
             const container = document.getElementById('pelanggan-list');
             if (!container) return;
@@ -2260,8 +1939,8 @@
 
             if (filtered.length === 0) {
                 container.innerHTML = filter === '' ?
-                    '<p class="text-center text-[#6b7a8a] py-3">Belum ada pelanggan.</p>' :
-                    '<p class="text-center text-[#6b7a8a] py-3">Tidak ada data yang cocok dengan pencarian.</p>';
+                    '<p class="text-center text-gray-500 py-3">Belum ada pelanggan.</p>' :
+                    '<p class="text-center text-gray-500 py-3">Tidak ada data yang cocok.</p>';
                 return;
             }
 
@@ -2271,21 +1950,15 @@
                     <div class="pelanggan-item">
                         <div>
                             <div class="nama">${item.nama}</div>
-                            <div class="nomor flex items-center gap-1">
-                                📱 ${item.nomor}
-                                <button class="copy-btn" data-nomor="${item.nomor}" title="Salin nomor">
-                                    <i class="fas fa-copy"></i>
-                                </button>
-                            </div>
+                            <div class="nomor flex items-center gap-1">📱 ${item.nomor} <button class="copy-btn" data-nomor="${item.nomor}" title="Salin nomor">📋</button></div>
                         </div>
                         <div class="list-item-actions">
-                            <button class="del-pelanggan" data-id="${item.id}"><i class="fas fa-trash"></i></button>
+                            <button class="del-pelanggan" data-id="${item.id}">🗑️</button>
                         </div>
                     </div>
                 `;
             });
             container.innerHTML = html;
-
             container.querySelectorAll('.copy-btn').forEach(btn => {
                 btn.addEventListener('click', function(e) {
                     e.stopPropagation();
@@ -2293,12 +1966,8 @@
                     if (!nomor) return;
                     if (navigator.clipboard && navigator.clipboard.writeText) {
                         navigator.clipboard.writeText(nomor).then(() => {
-                            this.classList.add('copied');
-                            this.innerHTML = '<i class="fas fa-check"></i>';
-                            setTimeout(() => {
-                                this.classList.remove('copied');
-                                this.innerHTML = '<i class="fas fa-copy"></i>';
-                            }, 1500);
+                            this.textContent = '✅';
+                            setTimeout(() => { this.textContent = '📋'; }, 1500);
                         }).catch(() => {
                             fallbackCopy(nomor, this);
                         });
@@ -2307,7 +1976,6 @@
                     }
                 });
             });
-
             container.querySelectorAll('.del-pelanggan').forEach(btn => {
                 btn.addEventListener('click', async function() {
                     const id = parseInt(this.dataset.id);
@@ -2320,6 +1988,24 @@
                     }
                 });
             });
+        }
+
+        // ===== FALLBACK COPY =====
+        function fallbackCopy(text, btn) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                btn.textContent = '✅';
+                setTimeout(() => { btn.textContent = '📋'; }, 1500);
+            } catch (err) {
+                alert('Gagal menyalin: ' + text);
+            }
+            document.body.removeChild(textarea);
         }
 
         // ===== SAVE & REFRESH =====
@@ -2368,8 +2054,7 @@
             if (viewId === 'view-titipan') renderTitipan();
             if (viewId === 'view-promosi') renderPromo();
             if (viewId === 'view-pelanggan') renderPelanggan();
-            if (viewId === 'view-dashboard' || viewId === 'view-settings-app' || viewId === 'view-profil' || viewId ===
-                'view-info') {
+            if (viewId === 'view-dashboard' || viewId === 'view-settings-app' || viewId === 'view-profil' || viewId === 'view-info') {
                 updateSummary();
                 document.getElementById('app-nama-toko').value = appSettings.namaToko || '';
                 document.getElementById('app-jam-buka').value = appSettings.jamBuka || '';
@@ -2566,48 +2251,26 @@
             const btn = document.getElementById('btn-download-qris');
             if (!btn) return;
             const originalText = btn.innerHTML;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+            btn.innerHTML = '⏳ Memproses...';
             btn.disabled = true;
-
-            function processImage() {
-                try {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = img.naturalWidth || 300;
-                    canvas.height = img.naturalHeight || 300;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    const link = document.createElement('a');
-                    link.download = 'qris-warungku.png';
-                    link.href = canvas.toDataURL('image/png');
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                    showModal('Berhasil', '✅ QRIS berhasil diunduh!', 'OK', 'Tutup');
-                } catch (err) {
-                    showModal('Gagal', 'Gagal mengunduh QRIS: ' + err.message, 'OK', 'Tutup');
-                } finally {
-                    btn.innerHTML = originalText;
-                    btn.disabled = false;
-                }
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = img.naturalWidth || 300;
+                canvas.height = img.naturalHeight || 300;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                const link = document.createElement('a');
+                link.download = 'qris-warungku.png';
+                link.href = canvas.toDataURL('image/png');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                showModal('Berhasil', '✅ QRIS berhasil diunduh!', 'OK', 'Tutup');
+            } catch (err) {
+                showModal('Gagal', 'Gagal mengunduh QRIS: ' + err.message, 'OK', 'Tutup');
             }
-
-            if (img.complete && img.naturalWidth > 0) {
-                processImage();
-            } else {
-                img.onload = processImage;
-                img.onerror = function() {
-                    showModal('Gagal', 'Gagal memuat gambar QRIS. Periksa koneksi internet atau URL QRIS.', 'OK', 'Tutup');
-                    btn.innerHTML = originalText;
-                    btn.disabled = false;
-                };
-                setTimeout(function() {
-                    if (!img.complete || img.naturalWidth === 0) {
-                        showModal('Timeout', 'Gambar QRIS terlalu lama dimuat. Coba lagi nanti.', 'OK', 'Tutup');
-                        btn.innerHTML = originalText;
-                        btn.disabled = false;
-                    }
-                }, 10000);
-            }
+            btn.innerHTML = originalText;
+            btn.disabled = false;
         }
 
         // ===== INISIALISASI EVENT =====
@@ -2619,7 +2282,6 @@
                 });
             });
 
-            // Tombol info
             document.getElementById('btn-info-app')?.addEventListener('click', function() {
                 showView('view-info');
             });
@@ -2736,11 +2398,8 @@
                 showModal('Berhasil', 'Profil warung disimpan! QRIS otomatis diperbarui.', 'OK', 'Tutup');
             });
 
-            document.getElementById('app')?.addEventListener('click', function(e) {
-                if (e.target && e.target.closest('#btn-download-qris')) {
-                    downloadQRIS();
-                }
-            });
+            // Download QRIS (tombol)
+            document.getElementById('btn-download-qris')?.addEventListener('click', downloadQRIS);
 
             // Checkout
             document.getElementById('btn-checkout')?.addEventListener('click', async function() {
@@ -2936,7 +2595,19 @@
             });
 
             // Reset titipan
-            document.getElementById('resetTitipanBtn')?.addEventListener('click', resetTitipan);
+            document.getElementById('resetTitipanBtn')?.addEventListener('click', function() {
+                showModal('Reset Titipan', 'Yakin ingin mereset semua data item dan stok?', 'Reset', 'Batal', true)
+                    .then(ok => {
+                        if (ok) {
+                            titipan = [];
+                            titipanStok = {};
+                            setData(KEYS.titipan, titipan);
+                            setData(KEYS.titipanStok, titipanStok);
+                            renderTitipan();
+                            updateSummary();
+                        }
+                    });
+            });
 
             // Search kasbon
             const searchKasbon = document.getElementById('search-kasbon');
@@ -2954,7 +2625,7 @@
                 });
             }
 
-            // TAMBAH PELANGGAN
+            // Tambah pelanggan
             document.getElementById('btn-tambah-pelanggan')?.addEventListener('click', function() {
                 const nama = document.getElementById('pelanggan-nama').value.trim();
                 const nomor = document.getElementById('pelanggan-nomor').value.trim();
@@ -2972,7 +2643,7 @@
                 showModal('Berhasil', '✅ Pelanggan "' + nama + '" ditambahkan!', 'OK', 'Tutup');
             });
 
-            // Pencarian kasir
+            // Search produk
             const searchInput = document.getElementById('search-produk');
             if (searchInput) {
                 searchInput.addEventListener('input', function() {
